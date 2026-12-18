@@ -54,6 +54,7 @@ h3{font-size:13px;font-weight:600;color:var(--mute);margin:32px 0 10px}
 .stat{background:var(--soft);border-radius:16px;padding:14px 16px}
 .stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}
 .stat span{font-size:13px;color:var(--mute)}
+a.stat{display:block}
 .stat .bar{margin-top:8px}
 .list a,.list .row{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
 .list a:last-child{border-bottom:0}
@@ -144,8 +145,8 @@ pre{overflow-x:auto;background:var(--soft);border-radius:12px;padding:12px;font-
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=8"></script>
-<script src="misollar.js?v=8"></script>
+<script src="sozlar.js?v=9"></script>
+<script src="misollar.js?v=9"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -174,6 +175,10 @@ if (!db.u) db.u = {};
 if (!db.days) db.days = {};
 if (!db.goal) db.goal = 20;
 if (!db.from) db.from = 1;
+if (!db.dt) db.dt = '21:00';          // kunlik test vaqti
+if (db.wd === undefined) db.wd = 0;   // haftalik test kuni (0 = yakshanba)
+if (!db.wt) db.wt = '21:00';          // haftalik test vaqti
+if (!db.weeks) db.weeks = {};
 function save() {
   memCopy = db;
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast("Saqlab bo'lmadi: telefon xotirasi to'lgan bo'lishi mumkin"); }
@@ -227,6 +232,18 @@ function stat(b, u) { const a = words(b, u); return { t: a.length, l: a.filter(l
 function bookStat(b) { let t = 0, l = 0; for (let u = 1; u <= UNITS; u++) { const s = stat(b, u); t += s.t; l += s.l; } return { t, l }; }
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 function day(d = today()) { return db.days[d] || (db.days[d] = { n: 0, r: 0 }); }
+function studied(b, u, id) { const d = day(); d.w = d.w || []; const k = b + '-' + u + '-' + id; if (!d.w.includes(k)) d.w.push(k); }
+const tmin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+function weekKeys() { const out = new Set(); for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); for (const k of (db.days[dstr(d)]?.w || [])) out.add(k); } return [...out]; }
+const keyItem = k => { const [b, u, ...r] = k.split('-'); return [+b, +u, r.join('-')]; };
+const alive = k => { const [b, u, id] = keyItem(k); return !!find(b, u, id); };
+function dailyState() { const d = db.days[today()] || {}; const n = (d.w || []).filter(alive).length;
+  return { n, done: !!d.test, ready: !d.test && n >= 4 && nowMin() >= tmin(db.dt) }; }
+function weeklyState() { const n = weekKeys().filter(alive).length, isDay = new Date().getDay() === db.wd;
+  return { n, done: !!db.weeks[today()], ready: isDay && !db.weeks[today()] && n >= 4 && nowMin() >= tmin(db.wt) }; }
+const fmtMin = s => { const m = Math.round((s || 0) / 60); return m < 60 ? m + ' daq' : Math.floor(m / 60) + ' soat ' + (m % 60) + ' daq'; };
+const WD = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
 function streak() {
   let s = 0; const d = new Date();
   if (!db.days[dstr(d)]?.done) d.setDate(d.getDate() - 1);
@@ -273,23 +290,32 @@ function viewHome() {
   const due = p.rev.length + p.fresh.length;
   let T = 0, L = 0; const rows = BOOKS.map(b => { const s = bookStat(b); T += s.t; L += s.l;
     return `<a href="#e${b}"><span class="num">${b}</span><span class="grow"><b>Essential ${b}</b><small>${s.l} / ${s.t} yodlangan</small><div class="bar"><i style="width:${pct(s.l, s.t)}%"></i></div></span>${chev}</a>`; }).join('');
-  const done = d?.done || due === 0;
+  const done = (d?.done && !p.rev.length) || due === 0;
+  const ds = dailyState(), ws = weeklyState();
+  const testCard = ws.ready ? `<section class="today"><div class="k">Haftalik test</div><div class="big">${Math.min(40, ws.n)} ta savol</div><p class="sub">Shu hafta o'qigan ${ws.n} ta so'zingdan.</p><a class="btn p" href="#haftalik-test">Testni boshlash</a></section>`
+    : ds.ready ? `<section class="today"><div class="k">Kunlik test</div><div class="big">${Math.min(20, ds.n)} ta savol</div><p class="sub">Bugun o'qigan ${ds.n} ta so'zingdan.</p><a class="btn p" href="#kunlik-test">Testni boshlash</a></section>` : '';
+  const testNote = ds.done ? `Bugungi test: ${d.test.ok}/${d.test.n}` : ds.ready ? '' : ds.n >= 4 ? `Kunlik test soat ${db.dt} da ochiladi` : `Kunlik test uchun bugun kamida 4 ta so'z o'qi`;
   $('app').innerHTML = `
     <h2>Salom!</h2>
     <p class="sub">${done ? "Bugungi reja bajarildi. Zo'r!" : 'Bugun nimani o\'qish kerakligini men tayyorlab qo\'ydim.'}</p>
+    ${testCard}
     <section class="today">
       <div class="k">Bugun</div>
       ${done
         ? `<div class="big">Hammasi bajarildi</div><p class="sub">Ertaga yangi so'zlar va takrorlash keladi.</p>
            <button class="btn s" id="more">Yana 10 ta yangi so'z</button>`
-        : `<div class="big">${p.fresh.length} ta yangi so'z${p.rev.length ? ` · ${p.rev.length} ta takrorlash` : ''}</div>
+        : `<div class="big">${p.rev.length ? `${p.rev.length} ta eski so'z takrorlanadi` : `${p.fresh.length} ta yangi so'z`}</div>
+           ${p.rev.length ? `<p class="sub">Avval takrorlash, keyin ${p.fresh.length} ta yangi so'z.</p>` : ''}
            <p class="sub">Taxminan ${Math.max(1, Math.round(due * 12 / 60))} daqiqa</p>
            <a class="btn p" href="#bugun">Bugun o'qish</a>`}
     </section>
     <div class="stats">
       <div class="stat"><b>${streak()} kun</b><span>ketma-ket o'qiding</span></div>
+      <div class="stat"><b>${fmtMin(d?.t)}</b><span>bugun ilovada</span></div>
+      <a class="stat" href="#natijalar"><b>${ds.n} so'z</b><span>bugun o'qiding · natijalar ›</span></a>
       <div class="stat"><b>${L}</b><span>${T} tadan yodlangan</span><div class="bar"><i style="width:${pct(L, T)}%"></i></div></div>
     </div>
+    ${testNote ? `<p class="sub" style="font-size:14px;margin-top:12px">${testNote}</p>` : ''}
     <h3>Kitoblar</h3>
     <div class="list">${rows}</div>`;
   if (done) $('more').onclick = () => { S = null; extraNew = 10; location.hash = 'bugun'; if (location.hash === '#bugun') render(); };
@@ -404,6 +430,7 @@ function startCards(key, items, daily) {
 function grade(w, know, isNew) {
   const d = day();
   if (!S.counted[w.id]) { S.counted[w.id] = 1; if (isNew) d.n++; else d.r++; }
+  const loc = S.q.find(x => x[2] === w.id); if (loc) studied(loc[0], loc[1], w.id);
   if (know) w.bx = isNew && !S.again[w.id] ? 2 : Math.min((w.bx || 0) + 1, INT.length - 1);
   else w.bx = 1;
   w.due = addDays(know ? INT[w.bx] : 1);
@@ -474,7 +501,7 @@ function viewTest(b, u) {
     <div class="stack">${S.opts.map((o, i) => `<button class="btn opt ${S.picked !== null ? (o === w[field] ? 'ok' : (i === S.picked ? 'no' : '')) : ''}" data-i="${i}" ${S.picked !== null ? 'disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>
     ${S.picked !== null ? `<button class="btn p" id="next" style="margin-top:14px">Keyingi</button>` : ''}`;
   if (S.picked === null) on('[data-i]', 'onclick', function () {
-    S.picked = +this.dataset.i;
+    S.picked = +this.dataset.i; studied(b, u, w.id); save();
     if (S.opts[S.picked] === w[field]) S.ok++; else { w.bx = 1; w.due = addDays(1); save(); }
     viewTest(b, u);
   });
@@ -512,12 +539,74 @@ function viewWrite(b, u) {
     ${S.res ? '' : `<button class="link" id="skip">Bilmayman, javobni ko'rsat</button>`}`;
   const inp = $('wIn'); if (!S.res) setTimeout(() => inp.focus(), 30);
   const check = val => {
-    S.val = val;
+    S.val = val; studied(b, u, w.id); save();
     if (norm(val) === norm(w.en)) { S.res = 'ok'; S.ok++; } else { S.res = 'no'; w.bx = 1; w.due = addDays(1); save(); }
     viewWrite(b, u);
   };
   $('wf').onsubmit = e => { e.preventDefault(); if (S.res) { S.i++; S.res = null; S.val = ''; return viewWrite(b, u); } if (inp.value.trim()) check(inp.value); };
   if (!S.res) $('skip').onclick = () => check('');
+}
+
+// ---------- kunlik va haftalik test ----------
+function viewQuiz(kind) {
+  const weekly = kind === 'haftalik';
+  header(weekly ? 'Haftalik test' : 'Kunlik test', '');
+  const key = kind + '-test';
+  if (!S || S.key !== key) {
+    const keys = shuffle((weekly ? weekKeys() : (db.days[today()]?.w || [])).filter(alive)).slice(0, weekly ? 40 : 20);
+    if (keys.length < 4) { $('app').innerHTML = `<div class="empty">Test uchun kamida 4 ta o'qilgan so'z kerak.</div><a class="btn" style="margin-top:14px" href="#">Bosh sahifaga</a>`; return; }
+    S = { key, kind: 'quiz', q: keys.map(keyItem), i: 0, ok: 0, picked: null, opts: null, dir: null, wrong: [] };
+  }
+  if (S.i >= S.q.length) {
+    const res = { ok: S.ok, n: S.q.length, at: Date.now() };
+    if (!S.saved) { S.saved = 1; if (weekly) db.weeks[today()] = { ...res, words: weekKeys().length }; else day().test = res; save(); }
+    $('app').innerHTML = `<div class="result"><div class="n">${S.ok}/${S.q.length}</div><p class="sub">${pct(S.ok, S.q.length) >= 80 ? 'Zo\'r natija!' : 'Xato qilgan so\'zlaring ertaga takrorlashga qo\'shildi.'}</p></div>
+      ${S.wrong.length ? `<h3>Xato qilganlaring</h3><ul class="words">${S.wrong.map(w => `<li><span class="dot"></span><div class="t"><div class="en">${esc(w.en)}</div><div class="uz">${esc(w.uz)}</div></div></li>`).join('')}</ul>` : ''}
+      <div class="stack" style="margin-top:18px"><a class="btn p" href="#natijalar">Natijalarni ko'rish</a><a class="btn" href="#">Bosh sahifaga</a></div>`;
+    return;
+  }
+  const [b, u, id] = S.q[S.i], w = find(b, u, id);
+  if (!w) { S.i++; return viewQuiz(kind); }
+  if (!S.dir) S.dir = Math.random() < .5 ? 'en' : 'uz';
+  const ask = S.dir === 'en' ? w.en : w.uz, field = S.dir === 'en' ? 'uz' : 'en';
+  if (!S.opts) {
+    const others = shuffle(Object.keys(db.u).filter(k => k.startsWith(b + '-')).flatMap(k => db.u[k]).filter(x => x[field] !== w[field]));
+    const pick = []; for (const x of others) { if (!pick.includes(x[field])) pick.push(x[field]); if (pick.length === 3) break; }
+    S.opts = shuffle([w[field], ...pick]);
+  }
+  $('app').innerHTML = `
+    <div class="top"><div class="bar"><i style="width:${pct(S.i, S.q.length)}%"></i></div><small>${S.i + 1} / ${S.q.length}</small></div>
+    <div class="q">${esc(ask)}</div><p class="qsub">${S.dir === 'en' ? 'Tarjimasini tanla' : 'Inglizchasini tanla'}</p>
+    <div class="stack">${S.opts.map((o, i) => `<button class="btn opt ${S.picked !== null ? (o === w[field] ? 'ok' : (i === S.picked ? 'no' : '')) : ''}" data-i="${i}" ${S.picked !== null ? 'disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${S.picked !== null ? `<button class="btn p" id="next" style="margin-top:14px">${S.i + 1 < S.q.length ? 'Keyingi' : 'Natijani ko\'rish'}</button>` : ''}`;
+  if (S.picked === null) on('[data-i]', 'onclick', function () {
+    S.picked = +this.dataset.i;
+    if (S.opts[S.picked] === w[field]) S.ok++; else { S.wrong.push(w); w.bx = 1; w.due = addDays(1); save(); }
+    viewQuiz(kind);
+  });
+  else $('next').onclick = () => { S.i++; S.picked = null; S.opts = null; S.dir = null; viewQuiz(kind); };
+}
+
+function viewResults() {
+  header('Natijalar', '');
+  const rows = [];
+  for (let i = 0; i < 14; i++) {
+    const dt = new Date(); dt.setDate(dt.getDate() - i); const k = dstr(dt), d = db.days[k];
+    if (!d || (!d.w?.length && !d.t)) continue;
+    const label = i === 0 ? 'Bugun' : i === 1 ? 'Kecha' : `${dt.getDate()}.${pad(dt.getMonth() + 1)} · ${WD[dt.getDay()]}`;
+    rows.push(`<div class="row"><span class="grow"><b>${label}</b><small>${(d.w || []).length} ta so'z · ${fmtMin(d.t)}</small></span><b>${d.test ? d.test.ok + '/' + d.test.n : '–'}</b></div>`);
+  }
+  const weeks = Object.keys(db.weeks).sort().reverse().slice(0, 8).map(k => { const w = db.weeks[k];
+    return `<div class="row"><span class="grow"><b>${k.slice(8)}.${k.slice(5, 7)} haftasi</b><small>${w.words || 0} ta so'z o'qilgan</small></span><b>${w.ok}/${w.n}</b></div>`; }).join('');
+  let wt = 0; for (let i = 0; i < 7; i++) { const dt = new Date(); dt.setDate(dt.getDate() - i); wt += db.days[dstr(dt)]?.t || 0; }
+  $('app').innerHTML = `
+    <h2>Natijalar</h2>
+    <div class="stats"><div class="stat"><b>${weekKeys().length}</b><span>so'z shu hafta</span></div><div class="stat"><b>${fmtMin(wt)}</b><span>shu hafta ilovada</span></div></div>
+    <p class="sub" style="font-size:14px;margin-top:12px">Kunlik test har kuni ${db.dt} da, haftalik test har ${WD[db.wd].toLowerCase()} ${db.wt} da ochiladi.</p>
+    <h3>Kunlar</h3>
+    <div class="list">${rows.join('') || '<p class="sub">Hali ma\'lumot yo\'q.</p>'}</div>
+    <h3>Haftalik testlar</h3>
+    <div class="list">${weeks || '<p class="sub">Hali haftalik test topshirilmagan.</p>'}</div>`;
 }
 
 // ---------- qidiruv ----------
@@ -573,6 +662,11 @@ function viewSettings() {
     <div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${db.goal === n ? 'on' : ''}" data-g="${n}">${n}</button>`).join('')}</div>
     <h3>Yangi so'zlar qaysi kitobdan boshlansin</h3>
     <div class="chips">${BOOKS.map(n => `<button class="chip ${db.from === n ? 'on' : ''}" data-f="${n}">${n}</button>`).join('')}</div>
+    <h3>Kunlik test vaqti</h3>
+    <label class="field"><input id="dt" type="time" value="${esc(db.dt)}"></label>
+    <h3>Haftalik test kuni va vaqti</h3>
+    <div class="chips" style="margin-bottom:10px">${[1, 2, 3, 4, 5, 6, 0].map(n => `<button class="chip ${db.wd === n ? 'on' : ''}" data-w="${n}">${WD[n].slice(0, 2)}</button>`).join('')}</div>
+    <label class="field"><input id="wt" type="time" value="${esc(db.wt)}"></label>
     <h3>Zaxira</h3>
     <div class="box"><b>Zaxira nusxa olish</b><p>So'zlar va natijalar faqat shu telefonda saqlanadi (${total} ta so'z).${db.lb ? ' Oxirgi zaxira: ' + esc(new Date(db.lb).toLocaleDateString()) + '.' : ''} Haftada bir marta saqlab qo'y.</p>
       <div class="two"><button class="btn s" id="dl">Faylga saqlash</button><button class="btn s" id="cp">Nusxa olish</button></div></div>
@@ -581,10 +675,13 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 8</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 9</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = intro;
+  $('dt').onchange = function () { if (this.value) { db.dt = this.value; save(); toast(`Kunlik test ${db.dt} da`); } };
+  $('wt').onchange = function () { if (this.value) { db.wt = this.value; save(); toast(`Haftalik test ${db.wt} da`); } };
+  on('[data-w]', 'onclick', function () { db.wd = +this.dataset.w; save(); viewSettings(); toast(`Haftalik test: ${WD[db.wd]}`); });
   $('dl').onclick = () => {
     try { const blob = new Blob([exportText()], { type: 'application/json' }); const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'essential-zaxira-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -599,7 +696,7 @@ function viewSettings() {
   let armed = false;
   $('wipe').onclick = () => {
     if (!armed) { armed = true; $('wipe').textContent = 'Rostdan ham? Yana bir bos'; return; }
-    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1 };
+    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, dt: db.dt, wd: db.wd, wt: db.wt, weeks: {}, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1 };
     save(); toast("Hammasi o'chirildi. Kitob so'zlarini zaxira faylidan qaytarsa bo'ladi"); viewSettings();
   };
 }
@@ -618,6 +715,8 @@ function render() {
     }
     return viewCards('');
   }
+  if (h === 'kunlik-test' || h === 'haftalik-test') return viewQuiz(h.split('-')[0]);
+  if (h === 'natijalar') { S = null; return viewResults(); }
   if ((m = h.match(/^e([1-5])-u(\d{1,2})-(karta|test|yozish)$/)) && +m[2] >= 1 && +m[2] <= UNITS) {
     const b = +m[1], u = +m[2];
     header(`Unit ${u}`, `e${b}-u${u}`);
@@ -640,6 +739,11 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') $('ok')?.click();
   if (e.key === 'ArrowLeft') $('no')?.click();
 });
+// ilovada o'tkazilgan vaqt: ekran ochiq va oxirgi 2 daqiqada bosilgan bo'lsa hisoblanadi
+let lastAct = Date.now();
+for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => lastAct = Date.now(), true);
+setInterval(() => { if (document.visibilityState !== 'hidden' && Date.now() - lastAct < 120000) { day().t = (day().t || 0) + 15; save(); } }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !location.hash) render(); });
 render();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
