@@ -144,8 +144,8 @@ pre{overflow-x:auto;background:var(--soft);border-radius:12px;padding:12px;font-
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js"></script>
-<script src="misollar.js"></script>
+<script src="sozlar.js?v=8"></script>
+<script src="misollar.js?v=8"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -581,7 +581,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 8</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = intro;
@@ -641,7 +641,7 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') $('no')?.click();
 });
 render();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
 </script>
 </body>
