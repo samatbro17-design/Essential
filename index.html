@@ -153,6 +153,21 @@ h2{margin-top:4px}
 @media (display-mode: standalone){
   body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0e0f11;z-index:7}
 }
+/* har xil ekranga moslash */
+h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
+.today{padding:clamp(16px,5vw,22px)}
+.today .big{font-size:clamp(1.2rem,5.6vw,1.5rem);line-height:1.25}
+.stat{padding:12px clamp(10px,3vw,14px)}
+.stat span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8125rem;line-height:1.3}
+.stat b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(1.05rem,5vw,1.3rem);margin-top:2px}
+.stats.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unit small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%}
+.row2 .grow{min-width:0}
+.row2 .grow b,.row2 .grow small{overflow-wrap:anywhere}
+.words .en{overflow-wrap:anywhere}
+@media(max-width:359px){main{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px)}.units{grid-template-columns:repeat(3,minmax(0,1fr))}.ans .btn{font-size:.9375rem;padding:0 10px}.tabs a{font-size:.625rem}}
+@media(min-width:768px){.tabs{grid-template-columns:repeat(4,minmax(0,150px));justify-content:center}.units{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){.card{min-height:200px}.result{padding:16px 0}.tabs a{min-height:40px;flex-direction:row;gap:6px}}
 </style>
 </head>
 <body>
@@ -171,8 +186,8 @@ h2{margin-top:4px}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=11"></script>
-<script src="misollar.js?v=11"></script>
+<script src="sozlar.js?v=12"></script>
+<script src="misollar.js?v=12"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -361,9 +376,9 @@ function viewHome() {
     </section>
     ${tests}
     <div class="stats">
-      <div class="stat"><b>${streak()}</b><span>kun ketma-ket</span></div>
-      <div class="stat"><b>${Math.round((d?.t || 0) / 60)}</b><span>daqiqa bugun</span></div>
-      <div class="stat"><b>${K}</b><span>so'zni bilasan</span></div>
+      <div class="stat"><span>Ketma-ket</span><b>${streak()} kun</b></div>
+      <div class="stat"><span>Bugun</span><b>${Math.round((d?.t || 0) / 60)} daq</b></div>
+      <div class="stat"><span>Bilasan</span><b>${K}</b></div>
     </div>
     <p class="sub" style="font-size:.875rem;margin-top:10px">${T} ta so'zdan ${K} tasini bilasan, ${L} tasi to'liq yodlangan.</p>`;
   if (done) $('more').onclick = () => { S = null; extraNew = 10; location.hash = 'bugun'; if (location.hash === '#bugun') render(); };
@@ -661,7 +676,7 @@ function viewResults() {
   let wt = 0; for (let i = 0; i < 7; i++) { const dt = new Date(); dt.setDate(dt.getDate() - i); wt += db.days[dstr(dt)]?.t || 0; }
   $('app').innerHTML = `
     <h2>Natijalar</h2>
-    <div class="stats"><div class="stat"><b>${weekKeys().length}</b><span>so'z shu hafta</span></div><div class="stat"><b>${fmtMin(wt)}</b><span>shu hafta ilovada</span></div></div>
+    <div class="stats two-col"><div class="stat"><span>Shu hafta</span><b>${weekKeys().length} so'z</b></div><div class="stat"><span>Ilovada</span><b>${fmtMin(wt)}</b></div></div>
     <p class="sub" style="font-size:14px;margin-top:12px">Kunlik test har kuni ${db.dt} da, haftalik test har ${WD[db.wd].toLowerCase()} ${db.wt} da ochiladi.</p>
     <h3>Kunlar</h3>
     <div class="list">${rows.join('') || '<p class="sub">Hali ma\'lumot yo\'q.</p>'}</div>
@@ -742,7 +757,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 11</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 12</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = intro;
