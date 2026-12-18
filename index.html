@@ -168,6 +168,11 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 @media(max-width:359px){main{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px)}.units{grid-template-columns:repeat(3,minmax(0,1fr))}.ans .btn{font-size:.9375rem;padding:0 10px}.tabs a{font-size:.625rem}}
 @media(min-width:768px){.tabs{grid-template-columns:repeat(4,minmax(0,150px));justify-content:center}.units{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(orientation:landscape) and (max-height:500px){.card{min-height:200px}.result{padding:16px 0}.tabs a{min-height:40px;flex-direction:row;gap:6px}}
+.ob{padding:8px 4px 4px}
+.ob .k{font-size:.8125rem;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ob h4{font-size:clamp(1.4rem,6.5vw,1.75rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.ob .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 22px}
+.dots{display:flex;gap:6px;margin:0 0 20px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.dots i.on{width:18px;background:var(--ink)}
 </style>
 </head>
 <body>
@@ -186,8 +191,8 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=13"></script>
-<script src="misollar.js?v=13"></script>
+<script src="sozlar.js?v=14"></script>
+<script src="misollar.js?v=14"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -347,7 +352,7 @@ const chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill=
 function header(title, back) { $('title').textContent = title; const a = $('back'); if (back === null) a.hidden = true; else { a.hidden = false; a.href = '#' + back; } }
 function closeSheet() { $('sheet').hidden = true; $('sheetBody').innerHTML = ''; }
 function openSheet(html) { $('sheetBody').innerHTML = html; $('sheet').hidden = false; }
-$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !OBS) closeSheet(); });
 const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach(el => el[ev] = fn);
 
 // ---------- bosh sahifa ----------
@@ -368,7 +373,7 @@ function viewHome() {
   let st = 0, sw = 0; for (const k in db.days) { const x = db.days[k]; if (x.t && (x.n + x.r)) { st += x.t; sw += x.n + x.r; } }
   const perWord = sw >= 20 ? Math.min(40, Math.max(5, st / sw)) : 12;
   $('app').innerHTML = `
-    <h2>Salom!</h2>
+    <h2>Salom${db.name ? ', ' + esc(db.name) : ''}!</h2>
     <p class="sub">${done ? "Bugungi reja bajarildi. Zo'r!" : 'Bugungi reja tayyor.'}</p>
     <section class="today">
       <div class="k">Bugun</div>
@@ -388,19 +393,45 @@ function viewHome() {
     </div>
     <p class="sub" style="font-size:.875rem;margin-top:10px">${T} ta so'zdan ${K} tasini bilasan, ${L} tasi to'liq yodlangan.</p>`;
   if (done) $('more').onclick = () => { S = null; extraNew = 10; location.hash = 'bugun'; if (location.hash === '#bugun') render(); };
-  if (!db.intro) intro();
+  if (!db.intro || !db.name) onboard(!db.intro);
 }
-function intro() {
-  openSheet(`<h4>Qanday ishlaydi</h4>
-    <ol class="steps">
-      <li><span class="num">1</span><span>Har kuni <b>Bugun o'qish</b> tugmasini bos. Unda yangi so'zlar va takrorlash bor.</span></li>
-      <li><span class="num">2</span><span>Kartani bossang, tarjimasi chiqadi. Bilsang <b>Bilaman</b>, bilmasang <b>Bilmayman</b>.</span></li>
-      <li><span class="num">3</span><span>Bilmagan so'zing ertaga qaytadi, bilganing 3, 7, 14 kundan keyin. Turli kunlarda 3 marta bilsang, so'z <b>yodlangan</b> bo'ladi.</span></li>
-      <li><span class="num">4</span><span>Kechqurun shu kuni o'qigan so'zlaringdan <b>kunlik test</b> chiqadi, yakshanba kuni esa <b>haftalik test</b>.</span></li>
-    </ol>
-    <button class="btn p" id="okIntro">Tushunarli</button>`);
-  $('okIntro').onclick = () => { db.intro = 1; save(); closeSheet(); };
+// ---------- birinchi kirish: ism va qisqa qo'llanma ----------
+const OB = [
+  { t: 'So\'z qanday o\'qiladi', p: 'Har kuni <b>Bugun o\'qish</b> tugmasini bos. Kartani bossang, tarjimasi va misol gap chiqadi. Bilsang <b>Bilaman</b>, bilmasang <b>Bilmayman</b>.' },
+  { t: 'So\'zlar o\'zi qaytadi', p: 'Bilmagan so\'zing ertaga yana chiqadi, bilganing 3, 7, 14 kundan keyin. Turli kunlarda 3 marta bilsang, so\'z <b>yodlangan</b> bo\'ladi.' },
+  { t: 'Kunlik va haftalik test', p: () => `Har kuni soat <b>${db.dt}</b> dan keyin o'sha kuni o'qigan so'zlaringdan test chiqadi. ${WD[db.wd]} kuni esa butun haftalik test. O'tkazib yuborsang ham bir necha kun turadi.` },
+  { t: 'Hammasi pastki panelda', p: '<b>Kitoblar</b>da Essential 1–5 va unitlar, <b>Natijalar</b>da har kungi so\'z va vaqting, <b>Sozlamalar</b>da kunlik maqsad, vaqt va rejim.' },
+  { t: 'Natijang saqlanib qolsin', p: 'Ilovani Safari\'dan <b>Поделиться → На экран «Домой»</b> orqali ekranga qo\'shib, doim o\'sha belgidan och. Natijalar shu yerda saqlanadi, vaqti-vaqti bilan Sozlamalarda zaxira olib qo\'y.' }
+];
+let OBS = null;
+function onboard(full) { OBS = { full, i: db.name ? 1 : 0 }; obStep(); }
+function obStep() {
+  const total = OB.length;
+  if (OBS.i === 0) {
+    openSheet(`<div class="ob"><p class="k">Xush kelibsan</p><h4>Ismingni yoz</h4>
+      <p class="sub">Ilova seni shu ism bilan chaqiradi.</p>
+      <form id="obf"><label class="field" style="margin-top:18px"><span>Ism</span><input id="obName" maxlength="24" autocomplete="given-name" autocapitalize="words" value="${esc(db.name)}" placeholder="masalan: Samat"></label>
+      <button class="btn p" type="submit">Davom etish</button></form></div>`);
+    setTimeout(() => $('obName')?.focus(), 50);
+    $('obf').onsubmit = e => {
+      e.preventDefault();
+      let v = $('obName').value.trim().replace(/\s+/g, ' ');
+      if (!v) return toast('Ismingni yoz');
+      db.name = v.charAt(0).toUpperCase() + v.slice(1); save();
+      if (!OBS.full) { db.intro = 1; save(); closeSheet(); render(); toast(`Salom, ${db.name}!`); return; }
+      OBS.i = 1; obStep();
+    };
+    return;
+  }
+  const s = OB[OBS.i - 1], last = OBS.i === total;
+  openSheet(`<div class="ob"><p class="k">${OBS.i} / ${total}</p><h4>${s.t}</h4><p class="lead">${typeof s.p === 'function' ? s.p() : s.p}</p>
+    <div class="dots">${OB.map((_, j) => `<i class="${j === OBS.i - 1 ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="stack"><button class="btn p" id="obNext">${last ? 'Boshlash' : 'Keyingi'}</button>${last ? '' : '<button class="link" id="obSkip">O\'tkazib yuborish</button>'}</div></div>`);
+  const finish = () => { db.intro = 1; save(); OBS = null; closeSheet(); render(); };
+  $('obNext').onclick = () => { if (last) finish(); else { OBS.i++; obStep(); } };
+  if (!last) $('obSkip').onclick = finish;
 }
+const intro = () => onboard(true);
 
 // ---------- kitob va unit ----------
 function viewBooks() {
@@ -750,6 +781,8 @@ function viewSettings() {
     <div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${db.goal === n ? 'on' : ''}" data-g="${n}">${n}</button>`).join('')}</div>
     <h3>Yangi so'zlar qaysi kitobdan boshlansin</h3>
     <div class="chips">${BOOKS.map(n => `<button class="chip ${db.from === n ? 'on' : ''}" data-f="${n}">${n}</button>`).join('')}</div>
+    <h3>Isming</h3>
+    <label class="field"><input id="nm" maxlength="24" autocomplete="given-name" autocapitalize="words" value="${esc(db.name)}" placeholder="Ismingni yoz"></label>
     <h3>Ko'rinish</h3>
     <div class="chips">${[['auto', 'Avto'], ['light', 'Yorug\''], ['dark', 'Qorong\'i']].map(([v, t]) => `<button class="chip ${db.theme === v ? 'on' : ''}" data-th="${v}">${t}</button>`).join('')}</div>
     <p class="sub" style="font-size:.8125rem;margin-top:6px">Avto: telefoningdagi rejimga qarab o'zi almashadi.</p>
@@ -766,10 +799,11 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 13</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 14</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
-  $('help').onclick = intro;
+  $('help').onclick = () => { OBS = { full: true, i: 1 }; obStep(); };
+  $('nm').onchange = function () { const v = this.value.trim().replace(/\s+/g, ' '); if (!v) return; db.name = v.charAt(0).toUpperCase() + v.slice(1); save(); toast('Saqlandi'); };
   on('[data-th]', 'onclick', function () { db.theme = this.dataset.th; save(); applyTheme(); viewSettings(); });
   $('dt').onchange = function () { if (this.value) { db.dt = this.value; save(); toast(`Kunlik test ${db.dt} da`); } };
   $('wt').onchange = function () { if (this.value) { db.wt = this.value; save(); toast(`Haftalik test ${db.wt} da`); } };
