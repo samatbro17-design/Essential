@@ -77,7 +77,9 @@ a.stat{display:block}
 .words li{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .words .t{flex:1;cursor:pointer}
 .words .en{font-weight:600;font-size:1.0625rem}
-.words .uz{color:var(--mute)}
+.words .uz{color:var(--mute);transition:filter .25s ease,opacity .25s ease}
+.words li.hid .uz{filter:blur(7px);opacity:.55;user-select:none}
+.words .eye.on{color:var(--ink);background:var(--soft)}
 .words .ex{font-size:0.875rem;color:var(--mute);margin-top:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;margin-top:9px}
 .dot.l1{background:var(--mute)}.dot.l2{background:var(--ink)}
@@ -261,8 +263,8 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=16"></script>
-<script src="misollar.js?v=16"></script>
+<script src="sozlar.js?v=17"></script>
+<script src="misollar.js?v=17"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -348,6 +350,30 @@ if (!db.fill1 && window.FILL1) {
   for (const [b, u, en, uz] of window.FILL1) addTo(b, u, [{ en, uz }]);
   db.fill1 = 1;
 }
+// Essential 1 va 2: kitobdagi tartibda qayta qurish. O'rganilgan so'zlarning natijasi saqlanadi,
+// eski ro'yxatda yo'q (o'zing qo'shgan) so'zlar unit oxirida qoladi.
+function rebuildBook(b) {
+  const flag = 'rb' + b; if (db[flag] || !SEEDS[b]) return;
+  const old = new Set(window.OLD12 || []), byEn = {}, mine = {};
+  for (let u = 1; u <= UNITS; u++) for (const w of words(b, u)) {
+    const k = w.en.toLowerCase();
+    if (old.has(k)) { if (!byEn[k] || (w.bx || 0) > (byEn[k].bx || 0)) byEn[k] = w; }
+    else (mine[u] = mine[u] || []).push(w);
+  }
+  const g = {};
+  for (const [u, en, uz] of SEEDS[b]) {
+    const p = byEn[en.toLowerCase()];
+    const w = p ? Object.assign({}, p, { en, uz }) : { id: uid(), en, uz, n: '' };
+    (g[u] = g[u] || []).push(w);
+  }
+  for (let u = 1; u <= UNITS; u++) {
+    const list = g[u] || [], seen = new Set(list.map(w => w.en.toLowerCase()));
+    for (const w of mine[u] || []) if (!seen.has(w.en.toLowerCase())) list.push(w);
+    setWords(b, u, list);
+  }
+  db[flag] = 1;
+}
+rebuildBook(1); rebuildBook(2);
 save();
 
 // ---------- hisob-kitob ----------
@@ -417,6 +443,9 @@ function speak(text) {
     const m = new SpeechSynthesisUtterance(text); m.lang = 'en-US'; m.rate = .9; speechSynthesis.speak(m);
   } catch (e) {}
 }
+const HID = new Set();
+const eyeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.5 4.5-1.1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
 const spkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>';
 const chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
 function header(title, back) { $('title').textContent = title; const a = $('back'); if (back === null) a.hidden = true; else { a.hidden = false; a.href = '#' + back; } }
@@ -561,8 +590,9 @@ function viewUnit(b, u) {
   header(`Essential ${b}`, 'e' + b);
   const a = words(b, u), st = stat(b, u);
   const list = a.length ? `<ul class="words">${a.map(w => `
-    <li>
+    <li class="${HID.has(w.id) ? 'hid' : ''}">
       <div class="t" data-edit="${esc(w.id)}"><div class="en">${esc(w.en)}${learned(w) ? '<span class="pill l2">yodlangan</span>' : w.bx ? '<span class="pill">o\'rganilmoqda</span>' : ''}</div><div class="uz">${esc(w.uz)}</div>${exampleOf(w) ? `<div class="ex">${esc(exampleOf(w))}</div>` : ''}</div>
+      <button class="ib eye${HID.has(w.id) ? ' on' : ''}" data-eye="${esc(w.id)}" aria-label="Tarjimani yopish">${HID.has(w.id) ? eyeOff : eyeIcon}</button>
       <button class="ib" data-say="${esc(w.en)}" aria-label="Eshitish">${spkIcon}</button></li>`).join('')}</ul>`
     : `<div class="empty">Bu unit hali bo'sh.</div>`;
   $('app').innerHTML = `
@@ -580,6 +610,12 @@ function viewUnit(b, u) {
   $('addMany').onclick = () => bulkSheet(b, u);
   on('[data-edit]', 'onclick', function () { editSheet(b, u, this.dataset.edit); });
   on('[data-say]', 'onclick', function () { speak(this.dataset.say); });
+  on('[data-eye]', 'onclick', function () {
+    const id = this.dataset.eye, li = this.closest('li'), on = !HID.has(id);
+    if (on) HID.add(id); else HID.delete(id);
+    li.classList.toggle('hid', on); this.classList.toggle('on', on); this.innerHTML = on ? eyeOff : eyeIcon;
+    this.setAttribute('aria-label', on ? 'Tarjimani ochish' : 'Tarjimani yopish');
+  });
 }
 
 function editSheet(b, u, id) {
@@ -906,7 +942,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 16</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 17</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = () => { onboard(true); OBS.i = 1; obStep(); };
@@ -929,7 +965,7 @@ function viewSettings() {
   let armed = false;
   $('wipe').onclick = () => {
     if (!armed) { armed = true; $('wipe').textContent = 'Rostdan ham? Yana bir bos'; return; }
-    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, dt: db.dt, wd: db.wd, wt: db.wt, weeks: {}, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1 };
+    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, dt: db.dt, wd: db.wd, wt: db.wt, weeks: {}, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1, rb1: 1, rb2: 1 };
     save(); toast("Hammasi o'chirildi. Kitob so'zlarini zaxira faylidan qaytarsa bo'ladi"); viewSettings();
   };
 }
