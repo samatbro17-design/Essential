@@ -215,6 +215,11 @@ for (const b of BOOKS) {
     db['seed' + b] = 1;
   }
 }
+// ro'yxatdagi takrorlar o'rniga qo'shilgan so'zlar: eski saqlangan nusxaga ham bir marta qo'shiladi
+if (!db.fill1 && window.FILL1) {
+  for (const [b, u, en, uz] of window.FILL1) addTo(b, u, [{ en, uz }]);
+  db.fill1 = 1;
+}
 save();
 
 // ---------- hisob-kitob ----------
@@ -594,7 +599,7 @@ function viewSettings() {
   let armed = false;
   $('wipe').onclick = () => {
     if (!armed) { armed = true; $('wipe').textContent = 'Rostdan ham? Yana bir bos'; return; }
-    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1 };
+    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1 };
     save(); toast("Hammasi o'chirildi. Kitob so'zlarini zaxira faylidan qaytarsa bo'ladi"); viewSettings();
   };
 }
