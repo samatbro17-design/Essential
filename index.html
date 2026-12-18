@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Essential">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -147,6 +147,12 @@ html{font-size:100%}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;justify-content:center;font-size:.6875rem;font-weight:600;color:var(--mute);border-radius:12px}
 .tabs a svg{width:22px;height:22px}
 .tabs a.on{color:var(--ink)}
+[hidden]{display:none!important}
+h2{margin-top:4px}
+/* bosh ekrandagi ilovada: soat va batareya qatori ostidagi tasma (matni oq, shuning uchun tasma doim to'q) */
+@media (display-mode: standalone){
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0e0f11;z-index:7}
+}
 </style>
 </head>
 <body>
@@ -165,8 +171,8 @@ html{font-size:100%}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=10"></script>
-<script src="misollar.js?v=10"></script>
+<script src="sozlar.js?v=11"></script>
+<script src="misollar.js?v=11"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -684,7 +690,7 @@ function viewSearch() {
 }
 
 // ---------- sozlamalar ----------
-function exportText() { return JSON.stringify({ app: 'essential', v: 2, saqlandi: new Date().toLocaleString(), u: db.u, days: db.days, goal: db.goal, from: db.from }); }
+function exportText() { return JSON.stringify({ app: 'essential', v: 2, saqlandi: new Date().toLocaleString(), u: db.u, days: db.days, weeks: db.weeks, goal: db.goal, from: db.from, dt: db.dt, wd: db.wd, wt: db.wt }); }
 function importAny(text) {
   let data; try { data = JSON.parse(text); } catch (e) { throw new Error('Bu fayl to\'g\'ri formatda emas'); }
   let items = [];
@@ -692,6 +698,13 @@ function importAny(text) {
     for (const [k, arr] of Object.entries(data.u)) { const [b, u] = k.split('-').map(Number); if (Array.isArray(arr)) for (const w of arr) {
       const x = { ...w, book: b, unit: u }; if (w.k === 1 && !w.bx) { x.bx = 2; x.due = today(); } items.push(x); } }
     if (data.days) for (const d in data.days) if (!db.days[d]) db.days[d] = data.days[d];
+    if (data.weeks) { db.weeks = db.weeks || {}; for (const d in data.weeks) if (!db.weeks[d]) db.weeks[d] = data.weeks[d]; }
+    for (const f of ['goal', 'from', 'dt', 'wd', 'wt']) if (data[f] !== undefined) db[f] = data[f];
+    // natijalarni tiklash: bor so'zning darajasi zaxiradagidan past bo'lsa, zaxiradagisini olamiz
+    let restored = 0;
+    for (const x of items) { const ex = words(x.book, x.unit).find(w => w.en.toLowerCase() === String(x.en).toLowerCase());
+      if (ex && (x.bx || 0) > (ex.bx || 0)) { ex.bx = x.bx; ex.due = x.due || today(); restored++; } }
+    if (restored) { save(); }
   } else {
     const arr = Array.isArray(data) ? data : (data && Array.isArray(data.words) ? data.words : null);
     if (!arr) throw new Error('Tanish format emas');
@@ -729,7 +742,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 10</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 11</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = intro;
