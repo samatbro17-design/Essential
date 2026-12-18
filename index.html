@@ -80,6 +80,8 @@ a.stat{display:block}
 .words .uz{color:var(--mute);transition:filter .25s ease,opacity .25s ease}
 .words li.hid .uz{filter:blur(7px);opacity:.55;user-select:none}
 .words .eye.on{color:var(--ink);background:var(--soft)}
+.words li{gap:6px}.words .t{margin-right:4px}
+@media(max-width:380px){.words .ib{width:38px;height:40px}}
 .words .ex{font-size:0.875rem;color:var(--mute);margin-top:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;margin-top:9px}
 .dot.l1{background:var(--mute)}.dot.l2{background:var(--ink)}
@@ -92,6 +94,7 @@ a.stat{display:block}
 .card{min-height:min(50vh,360px);border:1px solid var(--line);border-radius:22px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
 .card .tag{position:absolute;top:16px;left:18px;font-size:0.75rem;font-weight:600;color:var(--mute)}
 .card .spk{position:absolute;top:8px;right:8px}
+.card .spk.slow{right:52px}
 .card .w1{font-size:clamp(30px,9vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
 .card .w2{font-size:1.25rem;font-weight:500;margin-top:14px;overflow-wrap:anywhere}
 .card .ex{font-size:0.9375rem;color:var(--mute);margin-top:14px;max-width:30em}
@@ -263,8 +266,8 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=18"></script>
-<script src="misollar.js?v=18"></script>
+<script src="sozlar.js?v=19"></script>
+<script src="misollar.js?v=19"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -448,14 +451,15 @@ const exampleOf = w => w.n || MISOL[w.en.toLowerCase()] || '';
 // ---------- yordamchilar ----------
 let toastT;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
-function speak(text) {
+function speak(text, slow) {
   try {
     if (!('speechSynthesis' in window)) return toast("Bu qurilmada ovoz yo'q");
     speechSynthesis.cancel();
-    const m = new SpeechSynthesisUtterance(text); m.lang = 'en-US'; m.rate = .9; speechSynthesis.speak(m);
+    const m = new SpeechSynthesisUtterance(text); m.lang = 'en-US'; m.rate = slow ? .4 : .75; speechSynthesis.speak(m);
   } catch (e) {}
 }
 const HID = new Set();
+const slowIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3.9 3.1-7 7-7s7 3.1 7 7H4z"/><path d="M8 9.2l1.5 2.8M14 9.2l-1.5 2.8M7 15v2.5M15 15v2.5"/><path d="M18 15h1.5a2 2 0 002-2v-1a1.5 1.5 0 00-3 0"/><path d="M4 15l-1.5 1"/></svg>';
 const eyeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.5 4.5-1.1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
 const spkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>';
@@ -605,7 +609,8 @@ function viewUnit(b, u) {
     <li class="${HID.has(w.id) ? 'hid' : ''}">
       <div class="t" data-edit="${esc(w.id)}"><div class="en">${esc(w.en)}${learned(w) ? '<span class="pill l2">yodlangan</span>' : w.bx ? '<span class="pill">o\'rganilmoqda</span>' : ''}</div><div class="uz">${esc(w.uz)}</div>${exampleOf(w) ? `<div class="ex">${esc(exampleOf(w))}</div>` : ''}</div>
       <button class="ib eye${HID.has(w.id) ? ' on' : ''}" data-eye="${esc(w.id)}" aria-label="Tarjimani yopish">${HID.has(w.id) ? eyeOff : eyeIcon}</button>
-      <button class="ib" data-say="${esc(w.en)}" aria-label="Eshitish">${spkIcon}</button></li>`).join('')}</ul>`
+      <button class="ib" data-say="${esc(w.en)}" aria-label="Eshitish">${spkIcon}</button>
+      <button class="ib" data-slow="${esc(w.en)}" aria-label="Sekin eshitish">${slowIcon}</button></li>`).join('')}</ul>`
     : `<div class="empty">Bu unit hali bo'sh.</div>`;
   $('app').innerHTML = `
     <h2>Unit ${u}</h2>
@@ -622,6 +627,7 @@ function viewUnit(b, u) {
   $('addMany').onclick = () => bulkSheet(b, u);
   on('[data-edit]', 'onclick', function () { editSheet(b, u, this.dataset.edit); });
   on('[data-say]', 'onclick', function () { speak(this.dataset.say); });
+  on('[data-slow]', 'onclick', function () { speak(this.dataset.slow, true); });
   on('[data-eye]', 'onclick', function () {
     const id = this.dataset.eye, li = this.closest('li'), on = !HID.has(id);
     if (on) HID.add(id); else HID.delete(id);
@@ -707,14 +713,16 @@ function viewCards(back) {
     <div class="card" id="card" role="button" tabindex="0" aria-label="Kartani ochish">
       <span class="tag">${isNew && !S.again[id] ? 'Yangi so\'z' : 'Takrorlash'}</span>
       <button class="ib spk" id="spk" aria-label="Eshitish">${spkIcon}</button>
+      <button class="ib spk slow" id="slow" aria-label="Sekin eshitish">${slowIcon}</button>
       <div class="w1">${esc(w.en)}</div>
       ${S.flip ? `<div class="line"></div><div class="w2">${esc(w.uz)}</div>${ex ? `<div class="ex">${esc(ex)}</div>` : ''}` : `<span class="hint">Tarjimasini ko'rish uchun bos</span>`}
     </div>
     ${S.flip ? `<div class="ans"><button class="btn" id="no">Bilmayman</button><button class="btn p" id="ok">Bilaman</button></div>`
              : `<div class="ans" style="grid-template-columns:1fr"><button class="btn p" id="show">Tarjimasini ko'rish</button></div>`}`;
   const flip = () => { S.flip = true; viewCards(back); };
-  $('card').onclick = e => { if (!e.target.closest('#spk') && !S.flip) flip(); };
+  $('card').onclick = e => { if (!e.target.closest('#spk,#slow') && !S.flip) flip(); };
   $('spk').onclick = () => speak(w.en);
+  $('slow').onclick = () => speak(w.en, true);
   if (!S.flip) { $('show').onclick = flip; if (isNew) speak(w.en); }
   else {
     $('ok').onclick = () => { grade(w, true, isNew); S.ok++; S.i++; S.flip = false; viewCards(back); };
@@ -954,7 +962,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 18</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 19</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = () => { onboard(true); OBS.i = 1; obStep(); };
