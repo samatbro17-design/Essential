@@ -186,8 +186,8 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=12"></script>
-<script src="misollar.js?v=12"></script>
+<script src="sozlar.js?v=13"></script>
+<script src="misollar.js?v=13"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -220,6 +220,12 @@ if (!db.dt) db.dt = '21:00';          // kunlik test vaqti
 if (db.wd === undefined) db.wd = 0;   // haftalik test kuni (0 = yakshanba)
 if (!db.wt) db.wt = '21:00';          // haftalik test vaqti
 if (!db.weeks) db.weeks = {};
+if (!db.theme) db.theme = 'auto';
+function applyTheme() {
+  const r = document.documentElement; if (!r) return;
+  if (db.theme === 'auto') delete r.dataset.theme; else r.dataset.theme = db.theme;
+}
+applyTheme();
 function save() {
   memCopy = db;
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast("Saqlab bo'lmadi: telefon xotirasi to'lgan bo'lishi mumkin"); }
@@ -744,6 +750,9 @@ function viewSettings() {
     <div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${db.goal === n ? 'on' : ''}" data-g="${n}">${n}</button>`).join('')}</div>
     <h3>Yangi so'zlar qaysi kitobdan boshlansin</h3>
     <div class="chips">${BOOKS.map(n => `<button class="chip ${db.from === n ? 'on' : ''}" data-f="${n}">${n}</button>`).join('')}</div>
+    <h3>Ko'rinish</h3>
+    <div class="chips">${[['auto', 'Avto'], ['light', 'Yorug\''], ['dark', 'Qorong\'i']].map(([v, t]) => `<button class="chip ${db.theme === v ? 'on' : ''}" data-th="${v}">${t}</button>`).join('')}</div>
+    <p class="sub" style="font-size:.8125rem;margin-top:6px">Avto: telefoningdagi rejimga qarab o'zi almashadi.</p>
     <h3>Kunlik test vaqti</h3>
     <label class="field"><input id="dt" type="time" value="${esc(db.dt)}"></label>
     <h3>Haftalik test kuni va vaqti</h3>
@@ -757,10 +766,11 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 12</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 13</p><div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = intro;
+  on('[data-th]', 'onclick', function () { db.theme = this.dataset.th; save(); applyTheme(); viewSettings(); });
   $('dt').onchange = function () { if (this.value) { db.dt = this.value; save(); toast(`Kunlik test ${db.dt} da`); } };
   $('wt').onchange = function () { if (this.value) { db.wt = this.value; save(); toast(`Haftalik test ${db.wt} da`); } };
   on('[data-w]', 'onclick', function () { db.wd = +this.dataset.w; save(); viewSettings(); toast(`Haftalik test: ${WD[db.wd]}`); });
