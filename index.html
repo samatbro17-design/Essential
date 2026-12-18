@@ -168,11 +168,80 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 @media(max-width:359px){main{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px)}.units{grid-template-columns:repeat(3,minmax(0,1fr))}.ans .btn{font-size:.9375rem;padding:0 10px}.tabs a{font-size:.625rem}}
 @media(min-width:768px){.tabs{grid-template-columns:repeat(4,minmax(0,150px));justify-content:center}.units{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(orientation:landscape) and (max-height:500px){.card{min-height:200px}.result{padding:16px 0}.tabs a{min-height:40px;flex-direction:row;gap:6px}}
-.ob{padding:8px 4px 4px}
-.ob .k{font-size:.8125rem;font-weight:600;color:var(--mute);margin:0 0 6px}
-.ob h4{font-size:clamp(1.4rem,6.5vw,1.75rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
-.ob .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 22px}
-.dots{display:flex;gap:6px;margin:0 0 20px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.dots i.on{width:18px;background:var(--ink)}
+.ob{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.ob-in{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;will-change:transform,opacity;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 24px);animation:obIn .6s cubic-bezier(.16,1,.3,1)}
+.ob-in[data-dir="-1"]{animation-name:obInBack}
+@keyframes obIn{from{opacity:0;transform:translateX(56px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes obInBack{from{opacity:0;transform:translateX(-56px) scale(.98)}to{opacity:1;transform:none}}
+.ob-in.drag{animation:none}
+.ob-in.out{transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .32s ease}
+.ob-in.back{transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s ease}
+.ob-txt>*{opacity:0;animation:rise .7s cubic-bezier(.16,1,.3,1) forwards}
+.ob-txt>*:nth-child(1){animation-delay:.12s}.ob-txt>*:nth-child(2){animation-delay:.2s}.ob-txt>*:nth-child(3){animation-delay:.28s}.ob-txt>*:nth-child(4){animation-delay:.36s}.ob-txt>*:nth-child(5){animation-delay:.44s}
+.ob-art>*{animation:artIn .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.ob-top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.ob-top .link{margin:0;padding:10px 4px;text-decoration:none;font-weight:600}
+.ob-art{flex:1;min-height:clamp(200px,38vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ob-txt .k{font-size:.8125rem;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ob-txt h4{font-size:clamp(1.6rem,7.5vw,2.1rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px}
+.ob-txt .lead{font-size:1.0625rem;line-height:1.5;margin:0 0 20px;color:var(--mute)}
+.ob-txt .lead b{color:var(--ink)}
+.dots{display:flex;gap:6px;margin:0 0 20px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s}.dots i.on{width:20px;background:var(--ink)}
+.a-cap{margin:0;color:var(--mute);font-size:.875rem;text-align:center}
+/* 0: logo */
+.a-logo{position:relative;width:120px;height:120px;border-radius:30px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.a-logo span{font-size:64px;font-weight:700;line-height:1}
+.a-logo i{position:absolute;bottom:18px;width:12px;height:4px;border-radius:2px;background:var(--btnt);opacity:0;animation:fadeUp .4s ease-out forwards}
+.a-logo i:nth-of-type(1){left:23px;animation-delay:.5s}.a-logo i:nth-of-type(2){left:39px;animation-delay:.6s}.a-logo i:nth-of-type(3){left:55px;animation-delay:.7s}.a-logo i:nth-of-type(4){left:71px;animation-delay:.8s}.a-logo i:nth-of-type(5){left:87px;animation-delay:.9s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:.85;transform:none}}
+/* 1: karta */
+.a-card{perspective:800px;width:min(240px,70vw);height:150px}
+.a-flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:flip 4s ease-in-out infinite}
+.a-flip>div{position:absolute;inset:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:700;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.a-flip .b{transform:rotateY(180deg);font-size:22px;font-weight:600}
+.a-flip .b small{font-size:12px;font-weight:400;color:var(--mute);margin-top:8px}
+@keyframes flip{0%,30%{transform:none}45%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.a-btns{display:flex;gap:10px}.a-btns span{padding:10px 16px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:14px}
+.a-btns .on{background:var(--btn);color:var(--btnt);border-color:var(--btn);animation:tap 4s ease-in-out infinite}
+@keyframes tap{0%,70%{transform:none}78%{transform:scale(.92)}86%,100%{transform:none}}
+/* 2: vaqt chizig'i */
+.a-line{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(320px,82vw);padding-top:6px}
+.a-line>i{position:absolute;left:10%;right:10%;top:13px;height:2px;background:var(--line)}
+.a-line b{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--mute)}
+.a-line em{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--bg);animation:dotOn 5s calc(var(--j) * .8s) infinite}
+@keyframes dotOn{0%{background:var(--bg);border-color:var(--line);transform:none}6%{background:var(--ink);border-color:var(--ink);transform:scale(1.25)}12%,80%{background:var(--ink);border-color:var(--ink);transform:none}90%,100%{background:var(--bg);border-color:var(--line)}}
+/* 3: soat */
+.a-clock{position:relative;width:170px;height:170px}
+.a-clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.a-clock circle{fill:none;stroke-width:6}.a-clock .r0{stroke:var(--line)}
+.a-clock .r1{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:ring 3s ease-in-out infinite}
+@keyframes ring{0%{stroke-dashoffset:327}70%,100%{stroke-dashoffset:0}}
+.a-clock>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.a-clock b{font-size:34px;font-weight:700;letter-spacing:-.02em}.a-clock small{font-size:13px;color:var(--mute)}
+/* 4: panel */
+.a-tabs{display:grid;grid-template-columns:repeat(4,1fr);width:min(340px,86vw);border:1px solid var(--line);border-radius:18px;padding:10px 6px}
+.a-tabs span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--mute);padding:8px 0;border-radius:12px;animation:tabOn 6s calc(var(--j) * 1.5s) infinite}
+.a-tabs i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor}
+@keyframes tabOn{0%,25%{color:var(--ink);background:var(--soft)}30%,100%{color:var(--mute);background:transparent}}
+/* 5: ekranga qo'shish */
+.a-phone{width:150px;height:230px;border:2px solid var(--ink);border-radius:28px;padding:8px}
+.a-phone .scr{position:relative;height:100%;border-radius:20px;background:var(--soft);overflow:hidden}
+.a-phone .sh{position:absolute;left:50%;bottom:10px;width:34px;height:34px;margin-left:-17px;border-radius:10px;display:grid;place-items:center;color:var(--ink);animation:shTap 6s infinite}
+.a-phone .sh svg{width:20px;height:20px}
+.a-phone .menu{position:absolute;left:8px;right:8px;bottom:-110px;background:var(--bg);border-radius:12px;padding:6px;display:grid;gap:2px;animation:menuUp 6s infinite}
+.a-phone .menu span{font-size:9.5px;padding:6px;border-radius:7px;color:var(--mute)}
+.a-phone .menu .hl{animation:hl 6s infinite}
+.a-phone .icon{position:absolute;left:50%;top:40%;width:44px;height:44px;margin:-22px;border-radius:11px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;font-weight:700;font-size:22px;opacity:0;animation:iconIn 6s infinite}
+@keyframes shTap{0%,10%{transform:none;background:transparent}15%{transform:scale(.85);background:var(--line)}22%,100%{transform:none;background:transparent}}
+@keyframes menuUp{0%,18%{bottom:-110px}28%,58%{bottom:8px}66%,100%{bottom:-110px}}
+@keyframes hl{0%,40%{background:transparent;color:var(--mute)}46%,58%{background:var(--btn);color:var(--btnt)}66%,100%{background:transparent;color:var(--mute)}}
+@keyframes iconIn{0%,66%{opacity:0;transform:scale(.5)}74%,92%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-height:620px){.ob-art{min-height:160px}.a-clock{width:130px;height:130px}.a-phone{transform:scale(.8)}}
+.ob-txt>*,.ob-art>*{}
+@media(prefers-reduced-motion:reduce){.ob-txt>*{opacity:1}.ob-txt>*,.ob-art>*,.ob-in,.a-logo,.a-logo i,.a-flip,.a-btns .on,.a-line em,.a-clock .r1,.a-tabs span,.a-phone *{animation:none!important}.a-logo i{opacity:.85}.a-clock .r1{stroke-dashoffset:0}.a-phone .menu{bottom:8px}.a-phone .menu .hl{background:var(--btn);color:var(--btnt)}}
 </style>
 </head>
 <body>
@@ -188,11 +257,12 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
   <a href="#natijalar" data-t="natijalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Natijalar</a>
   <a href="#sozlamalar" data-t="sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Sozlamalar</a>
 </nav>
+<div class="ob" id="ob" hidden></div>
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=14"></script>
-<script src="misollar.js?v=14"></script>
+<script src="sozlar.js?v=16"></script>
+<script src="misollar.js?v=16"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -352,7 +422,7 @@ const chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill=
 function header(title, back) { $('title').textContent = title; const a = $('back'); if (back === null) a.hidden = true; else { a.hidden = false; a.href = '#' + back; } }
 function closeSheet() { $('sheet').hidden = true; $('sheetBody').innerHTML = ''; }
 function openSheet(html) { $('sheetBody').innerHTML = html; $('sheet').hidden = false; }
-$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !OBS) closeSheet(); });
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach(el => el[ev] = fn);
 
 // ---------- bosh sahifa ----------
@@ -395,41 +465,78 @@ function viewHome() {
   if (done) $('more').onclick = () => { S = null; extraNew = 10; location.hash = 'bugun'; if (location.hash === '#bugun') render(); };
   if (!db.intro || !db.name) onboard(!db.intro);
 }
-// ---------- birinchi kirish: ism va qisqa qo'llanma ----------
+// ---------- birinchi kirish: ism va to'liq ekranli qo'llanma ----------
+const ART = {
+  name: `<div class="a-logo"><span>E</span><i></i><i></i><i></i><i></i><i></i></div>`,
+  card: `<div class="a-card"><div class="a-flip"><div class="f">apple</div><div class="b">olma<small>I eat an apple every day.</small></div></div></div>
+         <div class="a-btns"><span>Bilmayman</span><span class="on">Bilaman</span></div>`,
+  time: `<div class="a-line"><i></i>${['Bugun', '1 kun', '3 kun', '7 kun', '14 kun'].map((t, j) => `<b style="--j:${j}"><em></em>${t}</b>`).join('')}</div>
+         <p class="a-cap">Har safar bilganingda so'z keyinroq qaytadi</p>`,
+  test: () => `<div class="a-clock"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="r0"/><circle cx="60" cy="60" r="52" class="r1"/></svg><div><b>${esc(db.dt)}</b><small>Kunlik test</small></div></div>
+         <p class="a-cap">${WD[db.wd]} · haftalik test</p>`,
+  tabs: `<div class="a-tabs">${['Bugun', 'Kitoblar', 'Natijalar', 'Sozlamalar'].map((t, j) => `<span style="--j:${j}"><i></i>${t}</span>`).join('')}</div>`,
+  home: `<div class="a-phone"><div class="scr"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg></div>
+         <div class="menu"><span>Скопировать</span><span class="hl">На экран «Домой»</span><span>Добавить в закладки</span></div><div class="icon">E</div></div></div>`
+};
 const OB = [
-  { t: 'So\'z qanday o\'qiladi', p: 'Har kuni <b>Bugun o\'qish</b> tugmasini bos. Kartani bossang, tarjimasi va misol gap chiqadi. Bilsang <b>Bilaman</b>, bilmasang <b>Bilmayman</b>.' },
-  { t: 'So\'zlar o\'zi qaytadi', p: 'Bilmagan so\'zing ertaga yana chiqadi, bilganing 3, 7, 14 kundan keyin. Turli kunlarda 3 marta bilsang, so\'z <b>yodlangan</b> bo\'ladi.' },
-  { t: 'Kunlik va haftalik test', p: () => `Har kuni soat <b>${db.dt}</b> dan keyin o'sha kuni o'qigan so'zlaringdan test chiqadi. ${WD[db.wd]} kuni esa butun haftalik test. O'tkazib yuborsang ham bir necha kun turadi.` },
-  { t: 'Hammasi pastki panelda', p: '<b>Kitoblar</b>da Essential 1–5 va unitlar, <b>Natijalar</b>da har kungi so\'z va vaqting, <b>Sozlamalar</b>da kunlik maqsad, vaqt va rejim.' },
-  { t: 'Natijang saqlanib qolsin', p: 'Ilovani Safari\'dan <b>Поделиться → На экран «Домой»</b> orqali ekranga qo\'shib, doim o\'sha belgidan och. Natijalar shu yerda saqlanadi, vaqti-vaqti bilan Sozlamalarda zaxira olib qo\'y.' }
+  { a: 'card', t: 'So\'z qanday o\'qiladi', p: 'Har kuni <b>Bugun o\'qish</b>ni bos. Kartani bossang, tarjimasi va misol gap chiqadi. Bilsang <b>Bilaman</b>, bilmasang <b>Bilmayman</b>.' },
+  { a: 'time', t: 'So\'zlar o\'zi qaytadi', p: 'Bilmagan so\'zing ertaga yana chiqadi, bilganing 3, 7, 14 kundan keyin. Turli kunlarda 3 marta bilsang, so\'z <b>yodlangan</b> bo\'ladi.' },
+  { a: 'test', t: 'Kunlik va haftalik test', p: () => `Har kuni soat <b>${esc(db.dt)}</b> dan keyin o'sha kuni o'qigan so'zlaringdan test chiqadi. O'tkazib yuborsang ham bir necha kun turadi.` },
+  { a: 'tabs', t: 'Hammasi pastki panelda', p: '<b>Kitoblar</b>da Essential 1–5, <b>Natijalar</b>da har kungi so\'z va vaqting, <b>Sozlamalar</b>da maqsad, vaqt va rejim.' },
+  { a: 'home', t: 'Ekranga qo\'shib ol', p: 'Safari\'da <b>Поделиться → На экран «Домой»</b> ni bos va doim o\'sha belgidan och. Natijalaring o\'sha yerda saqlanadi.' }
 ];
 let OBS = null;
-function onboard(full) { OBS = { full, i: db.name ? 1 : 0 }; obStep(); }
+function onboard(full) { OBS = { full, i: db.name ? 1 : 0, dir: 1 }; $('ob').hidden = false; document.body.style.overflow = 'hidden'; obStep(); }
+function obClose() { OBS = null; $('ob').hidden = true; $('ob').innerHTML = ''; document.body.style.overflow = ''; }
 function obStep() {
-  const total = OB.length;
-  if (OBS.i === 0) {
-    openSheet(`<div class="ob"><p class="k">Xush kelibsan</p><h4>Ismingni yoz</h4>
-      <p class="sub">Ilova seni shu ism bilan chaqiradi.</p>
-      <form id="obf"><label class="field" style="margin-top:18px"><span>Ism</span><input id="obName" maxlength="24" autocomplete="given-name" autocapitalize="words" value="${esc(db.name)}" placeholder="masalan: Samat"></label>
-      <button class="btn p" type="submit">Davom etish</button></form></div>`);
-    setTimeout(() => $('obName')?.focus(), 50);
+  const el = $('ob'), total = OB.length, i = OBS.i;
+  const dots = i ? `<div class="dots">${OB.map((_, j) => `<i class="${j === i - 1 ? 'on' : ''}"></i>`).join('')}</div>` : '';
+  if (i === 0) {
+    el.innerHTML = `<div class="ob-in" data-dir="${OBS.dir}"><div class="ob-art">${ART.name}</div>
+      <div class="ob-txt"><p class="k">Xush kelibsan</p><h4>Ismingni yoz</h4><p class="lead">Ilova seni shu ism bilan chaqiradi.</p>
+      <form id="obf"><label class="field"><span>Ism</span><input id="obName" maxlength="24" autocomplete="given-name" autocapitalize="words" value="${esc(db.name)}" placeholder="masalan: Samat"></label>
+      <button class="btn p" type="submit">Davom etish</button></form></div></div>`;
     $('obf').onsubmit = e => {
       e.preventDefault();
-      let v = $('obName').value.trim().replace(/\s+/g, ' ');
+      const v = $('obName').value.trim().replace(/\s+/g, ' ');
       if (!v) return toast('Ismingni yoz');
       db.name = v.charAt(0).toUpperCase() + v.slice(1); save();
-      if (!OBS.full) { db.intro = 1; save(); closeSheet(); render(); toast(`Salom, ${db.name}!`); return; }
-      OBS.i = 1; obStep();
+      if (!OBS.full) { db.intro = 1; save(); obClose(); render(); toast(`Salom, ${db.name}!`); return; }
+      OBS.i = 1; OBS.dir = 1; obStep();
     };
     return;
   }
-  const s = OB[OBS.i - 1], last = OBS.i === total;
-  openSheet(`<div class="ob"><p class="k">${OBS.i} / ${total}</p><h4>${s.t}</h4><p class="lead">${typeof s.p === 'function' ? s.p() : s.p}</p>
-    <div class="dots">${OB.map((_, j) => `<i class="${j === OBS.i - 1 ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="stack"><button class="btn p" id="obNext">${last ? 'Boshlash' : 'Keyingi'}</button>${last ? '' : '<button class="link" id="obSkip">O\'tkazib yuborish</button>'}</div></div>`);
-  const finish = () => { db.intro = 1; save(); OBS = null; closeSheet(); render(); };
-  $('obNext').onclick = () => { if (last) finish(); else { OBS.i++; obStep(); } };
+  const s = OB[i - 1], last = i === total, art = typeof ART[s.a] === 'function' ? ART[s.a]() : ART[s.a];
+  el.innerHTML = `<div class="ob-in" data-dir="${OBS.dir}">
+    <div class="ob-top">${i > 1 ? '<button class="link" id="obPrev">Orqaga</button>' : '<span></span>'}${last ? '' : '<button class="link" id="obSkip">O\'tkazib yuborish</button>'}</div>
+    <div class="ob-art">${art}</div>
+    <div class="ob-txt"><p class="k">${i} / ${total}</p><h4>${s.t}</h4><p class="lead">${typeof s.p === 'function' ? s.p() : s.p}</p>${dots}
+    <button class="btn p" id="obNext">${last ? 'Boshlash' : 'Keyingi'}</button></div></div>`;
+  const finish = () => { db.intro = 1; save(); obClose(); render(); };
+  const go = d => { if (d > 0 && last) return finish(); if (d < 0 && i <= 1) return; OBS.i += d; OBS.dir = d; obStep(); };
+  const leave = d => { if ((d > 0 && last) || matchMedia('(prefers-reduced-motion:reduce)').matches) return go(d); card.classList.add('out'); card.style.transform = `translateX(${-d * 40}px)`; card.style.opacity = 0; setTimeout(() => go(d), 200); };
+  $('obNext').onclick = () => leave(1);
+  if (i > 1) $('obPrev').onclick = () => leave(-1);
   if (!last) $('obSkip').onclick = finish;
+  const card = el.firstElementChild, W = () => el.clientWidth || 360;
+  let x0 = null, y0 = 0, dx = 0, lock = 0;
+  el.ontouchstart = e => { if (e.target.closest('input,button')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = 0; };
+  el.ontouchmove = e => {
+    if (x0 === null) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!lock) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; lock = Math.abs(mx) > Math.abs(my) ? 1 : -1; if (lock > 0) card.classList.add('drag'); }
+    if (lock < 0) return;
+    e.preventDefault();
+    const edge = (mx > 0 && i <= 1) || (mx < 0 && last);
+    dx = edge ? mx * .25 : mx;
+    card.style.transform = `translateX(${dx}px)`; card.style.opacity = 1 - Math.min(Math.abs(dx) / W(), 1) * .6;
+  };
+  el.ontouchend = () => {
+    if (x0 === null) return; x0 = null; if (lock < 1) return;
+    const d = dx < 0 ? 1 : -1, ok = Math.abs(dx) > W() * .22 && !((d < 0 && i <= 1) || (d > 0 && last));
+    if (ok) { card.classList.add('out'); card.style.transform = `translateX(${-d * W()}px)`; card.style.opacity = 0; setTimeout(() => go(d), 230); }
+    else { card.classList.add('back'); card.style.transform = ''; card.style.opacity = ''; setTimeout(() => card.classList.remove('back', 'drag'), 460); }
+  };
 }
 const intro = () => onboard(true);
 
@@ -799,10 +906,10 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 14</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 16</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
-  $('help').onclick = () => { OBS = { full: true, i: 1 }; obStep(); };
+  $('help').onclick = () => { onboard(true); OBS.i = 1; obStep(); };
   $('nm').onchange = function () { const v = this.value.trim().replace(/\s+/g, ' '); if (!v) return; db.name = v.charAt(0).toUpperCase() + v.slice(1); save(); toast('Saqlandi'); };
   on('[data-th]', 'onclick', function () { db.theme = this.dataset.th; save(); applyTheme(); viewSettings(); });
   $('dt').onchange = function () { if (this.value) { db.dt = this.value; save(); toast(`Kunlik test ${db.dt} da`); } };
