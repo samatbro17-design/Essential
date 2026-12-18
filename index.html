@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Essential so'zlari</title>
+<meta name="claude:search" content="Essential 1–5 kitoblari bo'yicha ingliz so'zlarini yodlash ilovasi. Har kuni yangi so'zlar va takrorlash, kartochka, test va yozish mashqlari, misol gaplar va unitlar bo'yicha natija. Oq-qora, sodda va toza dizayndagi flashcard lug'at, Anki uslubidagi takrorlash bilan.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Essential">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f2;--ink:#111214;--mute:#6f7177;--line:#e7e7e4;--btn:#111214;--btnt:#ffffff;--ok:#1d8a57;--no:#d1453b;--okbg:#e8f5ee;--nobg:#fbecea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f11;--soft:#18191c;--ink:#f1f1f0;--mute:#9a9ca2;--line:#26272b;--btn:#f1f1f0;--btnt:#0e0f11;--okbg:#12291e;--nobg:#2c1513}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f11;--soft:#18191c;--ink:#f1f1f0;--mute:#9a9ca2;--line:#26272b;--btn:#f1f1f0;--btnt:#0e0f11;--okbg:#12291e;--nobg:#2c1513}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) 8px calc(env(safe-area-inset-left) + 12px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header h1{flex:1;margin:0 0 0 4px;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
+.ib:active{background:var(--soft)}
+.ib svg{width:22px;height:22px}
+main{max-width:640px;margin:0 auto;padding:8px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 48px) calc(env(safe-area-inset-left) + 20px)}
+h2{font-size:32px;line-height:1.1;margin:12px 0 4px;font-weight:700;letter-spacing:-.025em}
+h3{font-size:13px;font-weight:600;color:var(--mute);margin:32px 0 10px}
+.sub{color:var(--mute);margin:0}
+.btn{min-height:52px;width:100%;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.p{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.btn.s{min-height:44px;font-size:15px;font-weight:500}
+.btn.d{color:var(--no);border-color:var(--no)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.35}
+.stack{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .4s}
+/* bosh sahifa */
+.today{border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px;margin-top:20px}
+.today .k{font-size:13px;font-weight:600;color:var(--mute)}
+.today .big{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px}
+.today .btn{margin-top:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:var(--soft);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--mute)}
+.stat .bar{margin-top:8px}
+.list a,.list .row{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.list a:last-child{border-bottom:0}
+.num{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}
+.grow{flex:1}
+.grow b{display:block;font-weight:600}
+.grow small{color:var(--mute);font-size:13px}
+.grow .bar{margin-top:8px}
+.chev{color:var(--mute);flex:none}
+/* unitlar */
+.units{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+@media(min-width:520px){.units{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.unit{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;overflow:hidden}
+.unit b{font-size:19px;font-weight:600;line-height:1}
+.unit small{font-size:11px;color:var(--mute)}
+.unit .fill{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
+.unit.done{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.unit.done small{color:var(--btnt);opacity:.7}
+/* so'zlar */
+.words{list-style:none;margin:0;padding:0}
+.words li{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.words .t{flex:1;cursor:pointer}
+.words .en{font-weight:600;font-size:17px}
+.words .uz{color:var(--mute)}
+.words .ex{font-size:14px;color:var(--mute);margin-top:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;margin-top:9px}
+.dot.l1{background:var(--mute)}.dot.l2{background:var(--ink)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:20px 0 4px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}.legend .dot{margin:0}
+/* mashq */
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 18px}
+.top .bar{flex:1}
+.top small{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px}
+.card{min-height:min(50vh,360px);border:1px solid var(--line);border-radius:22px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative}
+.card .tag{position:absolute;top:16px;left:18px;font-size:12px;font-weight:600;color:var(--mute)}
+.card .spk{position:absolute;top:8px;right:8px}
+.card .w1{font-size:clamp(30px,9vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.card .w2{font-size:20px;font-weight:500;margin-top:14px;overflow-wrap:anywhere}
+.card .ex{font-size:15px;color:var(--mute);margin-top:14px;max-width:30em}
+.card .hint{position:absolute;bottom:16px;font-size:13px;color:var(--mute)}
+.card .line{width:40px;height:1px;background:var(--line);margin:18px auto 0}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ans .btn{min-height:56px}
+.q{font-size:clamp(28px,8vw,38px);font-weight:700;letter-spacing:-.02em;text-align:center;margin:28px 0 6px;overflow-wrap:anywhere}
+.qsub{text-align:center;color:var(--mute);margin:0 0 24px}
+.opt{text-align:left;justify-content:flex-start;font-weight:500;min-height:56px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.field input,.field textarea{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.field textarea{min-height:170px;resize:vertical;font-size:16px}
+.field input:focus,.field textarea:focus{border-color:var(--ink);outline:none}
+.write{font-size:22px!important;text-align:center;font-weight:600}
+.verdict{text-align:center;border-radius:14px;padding:14px;margin-bottom:12px;font-weight:600}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.no{background:var(--nobg);color:var(--no)}
+.result{text-align:center;padding:40px 0 28px}
+.result .n{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;min-width:56px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.chip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.box{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.box b{display:block;margin-bottom:4px}
+.box p{margin:0 0 14px;color:var(--mute);font-size:15px}
+pre{overflow-x:auto;background:var(--soft);border-radius:12px;padding:12px;font-size:13px;margin:0}
+.empty{text-align:center;padding:36px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet>div{width:100%;max-width:560px;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);max-height:92vh;overflow:auto}
+@media(min-width:600px){.sheet{align-items:center}.sheet>div{border-radius:24px}}
+.sheet h4{margin:0 0 16px;font-size:20px}
+.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:16px}
+.steps li{display:flex;gap:14px}
+.steps .num{width:32px;height:32px;border-radius:10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--btn);color:var(--btnt);padding:12px 18px;border-radius:14px;font-weight:500;z-index:30;max-width:90vw;text-align:center;font-size:15px}
+.toast[hidden]{display:none}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:12px;display:block;margin:6px auto 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="ib" id="back" href="#" aria-label="Orqaga" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1 id="title">Essential</h1>
+  <a class="ib" href="#qidiruv" aria-label="Qidiruv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+  <a class="ib" href="#sozlamalar" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a>
+</header>
+<main id="app"><p class="sub">Yuklanmoqda…</p></main>
+<div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sozlar.js"></script>
+<script src="misollar.js"></script>
+<script>
+{
+const KEY = 'essential-v1';
+const UNITS = 30, BOOKS = [1, 2, 3, 4, 5];
+const INT = [0, 1, 3, 7, 14, 30, 60]; // qaytib kelish oralig'i (kun), daraja bo'yicha
+const LEARNED = 3;                     // shu darajadan boshlab "yodlangan"
+const SEEDS = window.SEEDS || {};
+const MISOL = window.MISOL || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => dstr(new Date());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return dstr(d); };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- saqlash ----------
+let memCopy = null;
+function load() {
+  try { const t = localStorage.getItem(KEY); if (t) return JSON.parse(t); } catch (e) {}
+  return memCopy || { v: 2, u: {} };
+}
+let db = load();
+if (!db.u) db.u = {};
+if (!db.days) db.days = {};
+if (!db.goal) db.goal = 20;
+if (!db.from) db.from = 1;
+function save() {
+  memCopy = db;
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast("Saqlab bo'lmadi: telefon xotirasi to'lgan bo'lishi mumkin"); }
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+
+const words = (b, u) => db.u[b + '-' + u] || [];
+const setWords = (b, u, arr) => { if (arr.length) db.u[b + '-' + u] = arr; else delete db.u[b + '-' + u]; };
+const learned = w => (w.bx || 0) >= LEARNED;
+function addTo(b, u, list) {
+  const arr = words(b, u).slice(); let added = 0, skipped = 0;
+  for (const w of list) {
+    const en = String(w.en || '').trim(), uz = String(w.uz || '').trim();
+    if (!en) { skipped++; continue; }
+    const ex = arr.find(x => x.en.toLowerCase() === en.toLowerCase());
+    if (ex) { if (!ex.uz && uz) ex.uz = uz; if (!ex.n && (w.n || w.note)) ex.n = String(w.n || w.note); skipped++; continue; }
+    const nw = { id: uid(), en, uz, n: String(w.n || w.note || '').trim() };
+    if (w.bx) { nw.bx = +w.bx; nw.due = w.due || today(); }
+    arr.push(nw); added++;
+  }
+  setWords(b, u, arr);
+  return { added, skipped };
+}
+
+// eski versiyadan o'tkazish: "bilaman / bilmayman" belgilari takrorlash darajasiga aylanadi
+if ((db.v || 1) < 2) {
+  for (const k in db.u) for (const w of db.u[k]) {
+    if (w.k === 1) { w.bx = 2; w.due = today(); } else if (w.k === 0) { w.bx = 1; w.due = today(); }
+    delete w.k;
+  }
+  db.v = 2;
+}
+// kitob so'zlari: har bir kitob faqat bir marta qo'shiladi
+for (const b of BOOKS) {
+  if (!db['seed' + b] && SEEDS[b]) {
+    const g = {};
+    for (const [u, en, uz] of SEEDS[b]) (g[u] = g[u] || []).push({ en, uz });
+    for (const u in g) addTo(b, +u, g[u]);
+    db['seed' + b] = 1;
+  }
+}
+save();
+
+// ---------- hisob-kitob ----------
+function stat(b, u) { const a = words(b, u); return { t: a.length, l: a.filter(learned).length }; }
+function bookStat(b) { let t = 0, l = 0; for (let u = 1; u <= UNITS; u++) { const s = stat(b, u); t += s.t; l += s.l; } return { t, l }; }
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+function day(d = today()) { return db.days[d] || (db.days[d] = { n: 0, r: 0 }); }
+function streak() {
+  let s = 0; const d = new Date();
+  if (!db.days[dstr(d)]?.done) d.setDate(d.getDate() - 1);
+  while (db.days[dstr(d)]?.done) { s++; d.setDate(d.getDate() - 1); }
+  return s;
+}
+function plan(extra = 0) {
+  const t = today(), rev = [], fresh = [];
+  const order = [...BOOKS.slice(db.from - 1), ...BOOKS.slice(0, db.from - 1)];
+  const newLeft = extra || Math.max(0, db.goal - (db.days[t]?.n || 0));
+  for (const b of BOOKS) for (let u = 1; u <= UNITS; u++) for (const w of words(b, u)) if (w.bx && w.due <= t) rev.push([b, u, w.id, w.due]);
+  rev.sort((x, y) => x[3] < y[3] ? -1 : 1);
+  outer: for (const b of order) for (let u = 1; u <= UNITS; u++) for (const w of words(b, u)) {
+    if (fresh.length >= newLeft) break outer;
+    if (!w.bx) fresh.push([b, u, w.id]);
+  }
+  return { rev: extra ? [] : rev.map(x => x.slice(0, 3)), fresh };
+}
+const find = (b, u, id) => words(b, u).find(w => w.id === id);
+const exampleOf = w => w.n || MISOL[w.en.toLowerCase()] || '';
+
+// ---------- yordamchilar ----------
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window)) return toast("Bu qurilmada ovoz yo'q");
+    speechSynthesis.cancel();
+    const m = new SpeechSynthesisUtterance(text); m.lang = 'en-US'; m.rate = .9; speechSynthesis.speak(m);
+  } catch (e) {}
+}
+const spkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>';
+const chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+function header(title, back) { $('title').textContent = title; const a = $('back'); if (back === null) a.hidden = true; else { a.hidden = false; a.href = '#' + back; } }
+function closeSheet() { $('sheet').hidden = true; $('sheetBody').innerHTML = ''; }
+function openSheet(html) { $('sheetBody').innerHTML = html; $('sheet').hidden = false; }
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach(el => el[ev] = fn);
+
+// ---------- bosh sahifa ----------
+function viewHome() {
+  header('Essential', null);
+  const p = plan(), d = db.days[today()];
+  const due = p.rev.length + p.fresh.length;
+  let T = 0, L = 0; const rows = BOOKS.map(b => { const s = bookStat(b); T += s.t; L += s.l;
+    return `<a href="#e${b}"><span class="num">${b}</span><span class="grow"><b>Essential ${b}</b><small>${s.l} / ${s.t} yodlangan</small><div class="bar"><i style="width:${pct(s.l, s.t)}%"></i></div></span>${chev}</a>`; }).join('');
+  const done = d?.done || due === 0;
+  $('app').innerHTML = `
+    <h2>Salom!</h2>
+    <p class="sub">${done ? "Bugungi reja bajarildi. Zo'r!" : 'Bugun nimani o\'qish kerakligini men tayyorlab qo\'ydim.'}</p>
+    <section class="today">
+      <div class="k">Bugun</div>
+      ${done
+        ? `<div class="big">Hammasi bajarildi</div><p class="sub">Ertaga yangi so'zlar va takrorlash keladi.</p>
+           <button class="btn s" id="more">Yana 10 ta yangi so'z</button>`
+        : `<div class="big">${p.fresh.length} ta yangi so'z${p.rev.length ? ` · ${p.rev.length} ta takrorlash` : ''}</div>
+           <p class="sub">Taxminan ${Math.max(1, Math.round(due * 12 / 60))} daqiqa</p>
+           <a class="btn p" href="#bugun">Bugun o'qish</a>`}
+    </section>
+    <div class="stats">
+      <div class="stat"><b>${streak()} kun</b><span>ketma-ket o'qiding</span></div>
+      <div class="stat"><b>${L}</b><span>${T} tadan yodlangan</span><div class="bar"><i style="width:${pct(L, T)}%"></i></div></div>
+    </div>
+    <h3>Kitoblar</h3>
+    <div class="list">${rows}</div>`;
+  if (done) $('more').onclick = () => { S = null; extraNew = 10; location.hash = 'bugun'; if (location.hash === '#bugun') render(); };
+  if (!db.intro) intro();
+}
+function intro() {
+  openSheet(`<h4>Qanday ishlaydi</h4>
+    <ol class="steps">
+      <li><span class="num">1</span><span>Har kuni <b>Bugun o'qish</b> tugmasini bos. Unda yangi so'zlar va takrorlash bor.</span></li>
+      <li><span class="num">2</span><span>Kartani bossang, tarjimasi chiqadi. Bilsang <b>Bilaman</b>, bilmasang <b>Bilmayman</b>.</span></li>
+      <li><span class="num">3</span><span>Bilmagan so'zlaring ertaga qaytadi, bilganlaring keyinroq. Shunda hammasi yodda qoladi.</span></li>
+    </ol>
+    <button class="btn p" id="okIntro">Tushunarli</button>`);
+  $('okIntro').onclick = () => { db.intro = 1; save(); closeSheet(); };
+}
+
+// ---------- kitob va unit ----------
+function viewBook(b) {
+  header('Essential ' + b, '');
+  const s = bookStat(b);
+  const tiles = Array.from({ length: UNITS }, (_, i) => {
+    const u = i + 1, st = stat(b, u), p = pct(st.l, st.t);
+    return `<a class="unit ${st.t && st.l === st.t ? 'done' : ''}" href="#e${b}-u${u}" aria-label="Unit ${u}: ${st.l} / ${st.t} yodlangan"><b>${u}</b><small>${st.l}/${st.t}</small>${p && p < 100 ? `<span class="fill" style="width:${p}%"></span>` : ''}</a>`;
+  }).join('');
+  $('app').innerHTML = `<h2>Essential ${b}</h2><p class="sub">${s.l} / ${s.t} so'z yodlangan</p><div class="units">${tiles}</div>`;
+}
+
+function viewUnit(b, u) {
+  header(`Essential ${b}`, 'e' + b);
+  const a = words(b, u), st = stat(b, u);
+  const list = a.length ? `<ul class="words">${a.map(w => `
+    <li><span class="dot ${learned(w) ? 'l2' : w.bx ? 'l1' : ''}"></span>
+      <div class="t" data-edit="${esc(w.id)}"><div class="en">${esc(w.en)}</div><div class="uz">${esc(w.uz)}</div>${exampleOf(w) ? `<div class="ex">${esc(exampleOf(w))}</div>` : ''}</div>
+      <button class="ib" data-say="${esc(w.en)}" aria-label="Eshitish">${spkIcon}</button></li>`).join('')}</ul>`
+    : `<div class="empty">Bu unit hali bo'sh.</div>`;
+  $('app').innerHTML = `
+    <h2>Unit ${u}</h2>
+    <p class="sub">${st.l} / ${st.t} yodlangan</p>
+    <div class="bar" style="margin:12px 0 20px"><i style="width:${pct(st.l, st.t)}%"></i></div>
+    <div class="stack">
+      <a class="btn p" href="#e${b}-u${u}-karta">Kartochka bilan o'qish</a>
+      <div class="two"><a class="btn" href="#e${b}-u${u}-test">Test</a><a class="btn" href="#e${b}-u${u}-yozish">Yozish</a></div>
+    </div>
+    <div class="legend"><span><i class="dot"></i>yangi</span><span><i class="dot l1"></i>o'rganilmoqda</span><span><i class="dot l2"></i>yodlangan</span></div>
+    ${list}
+    <div class="two" style="margin-top:20px"><button class="btn s" id="addOne">So'z qo'shish</button><button class="btn s" id="addMany">Ro'yxatdan qo'shish</button></div>`;
+  if (!a.length) document.querySelectorAll('.stack .btn').forEach(x => { x.style.opacity = .35; x.style.pointerEvents = 'none'; });
+  $('addOne').onclick = () => editSheet(b, u, null);
+  $('addMany').onclick = () => bulkSheet(b, u);
+  on('[data-edit]', 'onclick', function () { editSheet(b, u, this.dataset.edit); });
+  on('[data-say]', 'onclick', function () { speak(this.dataset.say); });
+}
+
+function editSheet(b, u, id) {
+  const w = id ? find(b, u, id) : null;
+  openSheet(`<h4>${w ? 'So\'zni tahrirlash' : 'Yangi so\'z'}</h4>
+    <form id="f">
+      <label class="field"><span>Inglizcha</span><input id="fEn" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(w?.en)}"></label>
+      <label class="field"><span>O'zbekcha</span><input id="fUz" autocomplete="off" value="${esc(w?.uz)}"></label>
+      <label class="field"><span>Misol gap (ixtiyoriy)</span><input id="fN" autocomplete="off" value="${esc(w?.n)}" placeholder="${esc(w ? MISOL[w.en.toLowerCase()] || '' : '')}"></label>
+      <div class="stack"><button class="btn p" type="submit">Saqlash</button>
+      ${w ? '<button class="btn d s" type="button" id="del">O\'chirish</button>' : ''}
+      <button class="btn s" type="button" id="cancel">Bekor qilish</button></div>
+    </form>`);
+  $('cancel').onclick = closeSheet;
+  if (w) { let armed = false; $('del').onclick = () => {
+    if (!armed) { armed = true; $('del').textContent = 'Yana bir bos: o\'chirilsinmi?'; return; }
+    setWords(b, u, words(b, u).filter(x => x.id !== id)); save(); closeSheet(); render(); toast("O'chirildi"); }; }
+  $('f').onsubmit = e => {
+    e.preventDefault();
+    const en = $('fEn').value.trim(), uz = $('fUz').value.trim(), n = $('fN').value.trim();
+    if (!en || !uz) return toast("Inglizcha va o'zbekchasini yoz");
+    const arr = words(b, u).slice();
+    if (arr.find(x => x.en.toLowerCase() === en.toLowerCase() && x.id !== id)) return toast("Bu so'z bu unitda bor");
+    if (w) { const x = arr.find(x => x.id === id); x.en = en; x.uz = uz; x.n = n; } else arr.push({ id: uid(), en, uz, n });
+    setWords(b, u, arr); save(); closeSheet(); render(); toast('Saqlandi');
+  };
+}
+function parseLines(text) {
+  const out = [], bad = [];
+  for (let line of text.split(/\r?\n/)) {
+    line = line.trim().replace(/^\d+[.)]\s*/, ''); if (!line) continue;
+    let note = ''; const bar = line.indexOf('|');
+    if (bar > -1) { note = line.slice(bar + 1).trim(); line = line.slice(0, bar).trim(); }
+    const m = line.match(/\s+[-–—]\s+|\t|\s*=\s*|\s*:\s+/);
+    if (!m) { bad.push(line); continue; }
+    const en = line.slice(0, m.index).trim(), uz = line.slice(m.index + m[0].length).trim();
+    if (!en || !uz) { bad.push(line); continue; }
+    out.push({ en, uz, n: note });
+  }
+  return { out, bad };
+}
+function bulkSheet(b, u) {
+  openSheet(`<h4>Ro'yxatdan qo'shish</h4>
+    <p class="sub" style="margin:-8px 0 14px">Har qatorga bitta so'z: <b>word - tarjima</b></p>
+    <label class="field"><span>So'zlar</span><textarea id="bulk" autocapitalize="off" spellcheck="false" placeholder="apple - olma&#10;river - daryo"></textarea></label>
+    <div class="stack"><button class="btn p" id="bulkGo">Qo'shish</button><button class="btn s" id="cancel">Bekor qilish</button></div>`);
+  $('cancel').onclick = closeSheet;
+  $('bulkGo').onclick = () => {
+    const r = parseLines($('bulk').value);
+    if (!r.out.length) return toast('Hech narsa topilmadi. Format: word - tarjima');
+    const res = addTo(b, u, r.out); save(); closeSheet(); render();
+    toast(`${res.added} ta qo'shildi` + (res.skipped ? `, ${res.skipped} tasi oldin bor edi` : ''));
+  };
+}
+
+// ---------- kartochka (bugun va unit) ----------
+let S = null, extraNew = 0;
+function startCards(key, items, daily) {
+  S = { key, kind: 'karta', q: items.map(x => [...x, !find(x[0], x[1], x[2])?.bx]), i: 0, ok: 0, no: 0, flip: false, again: {}, counted: {}, daily };
+}
+function grade(w, know, isNew) {
+  const d = day();
+  if (!S.counted[w.id]) { S.counted[w.id] = 1; if (isNew) d.n++; else d.r++; }
+  if (know) w.bx = isNew && !S.again[w.id] ? 2 : Math.min((w.bx || 0) + 1, INT.length - 1);
+  else w.bx = 1;
+  w.due = addDays(know ? INT[w.bx] : 1);
+  save();
+}
+function viewCards(back) {
+  if (S.i >= S.q.length) return cardsEnd(back);
+  const [b, u, id, isNew] = S.q[S.i], w = find(b, u, id);
+  if (!w) { S.i++; return viewCards(back); }
+  const ex = exampleOf(w);
+  $('app').innerHTML = `
+    <div class="top"><div class="bar"><i style="width:${pct(S.i, S.q.length)}%"></i></div><small>${S.i + 1} / ${S.q.length}</small></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Kartani ochish">
+      <span class="tag">${isNew && !S.again[id] ? 'Yangi so\'z' : 'Takrorlash'}</span>
+      <button class="ib spk" id="spk" aria-label="Eshitish">${spkIcon}</button>
+      <div class="w1">${esc(w.en)}</div>
+      ${S.flip ? `<div class="line"></div><div class="w2">${esc(w.uz)}</div>${ex ? `<div class="ex">${esc(ex)}</div>` : ''}` : `<span class="hint">Tarjimasini ko'rish uchun bos</span>`}
+    </div>
+    ${S.flip ? `<div class="ans"><button class="btn" id="no">Bilmayman</button><button class="btn p" id="ok">Bilaman</button></div>`
+             : `<div class="ans" style="grid-template-columns:1fr"><button class="btn p" id="show">Tarjimasini ko'rish</button></div>`}`;
+  const flip = () => { S.flip = true; viewCards(back); };
+  $('card').onclick = e => { if (!e.target.closest('#spk') && !S.flip) flip(); };
+  $('spk').onclick = () => speak(w.en);
+  if (!S.flip) { $('show').onclick = flip; if (isNew) speak(w.en); }
+  else {
+    $('ok').onclick = () => { grade(w, true, isNew); S.ok++; S.i++; S.flip = false; viewCards(back); };
+    $('no').onclick = () => { grade(w, false, isNew); S.no++; if (!S.again[id]) { S.again[id] = 1; S.q.push([b, u, id, isNew]); } S.i++; S.flip = false; viewCards(back); };
+  }
+}
+function cardsEnd(back) {
+  if (S.daily) { day().done = true; save(); }
+  $('app').innerHTML = `
+    <div class="result"><div class="n">${S.ok}</div><p class="sub">ta so'zni bilding${S.no ? `, ${S.no} tasi ertaga yana chiqadi` : ''}</p></div>
+    <div class="stack">${S.daily ? `<a class="btn p" href="#">Bosh sahifaga</a>` : `<button class="btn p" id="again">Yana bir marta</button><a class="btn" href="#${back}">Unitga qaytish</a>`}</div>`;
+  if (!S.daily) $('again').onclick = () => { S = null; render(); };
+}
+
+// ---------- test ----------
+function viewTest(b, u) {
+  const key = `e${b}-u${u}-test`;
+  if (!S || S.key !== key) S = { key, kind: 'test', dir: null };
+  if (!S.dir) {
+    $('app').innerHTML = `<h2>Test</h2><p class="sub" style="margin-bottom:24px">To'rtta javobdan to'g'risini tanla.</p>
+      <div class="stack"><button class="btn p" data-d="en">Inglizcha → O'zbekcha</button><button class="btn" data-d="uz">O'zbekcha → Inglizcha</button></div>`;
+    on('[data-d]', 'onclick', function () {
+      const pool = shuffle(words(b, u).slice());
+      Object.assign(S, { dir: this.dataset.d, q: pool.map(w => w.id), i: 0, ok: 0, picked: null, opts: null });
+      viewTest(b, u);
+    });
+    return;
+  }
+  if (S.i >= S.q.length) {
+    $('app').innerHTML = `<div class="result"><div class="n">${S.ok}/${S.q.length}</div><p class="sub">to'g'ri javob</p></div>
+      <div class="stack"><button class="btn p" id="again">Qaytadan</button><a class="btn" href="#e${b}-u${u}">Unitga qaytish</a></div>`;
+    $('again').onclick = () => { S.dir = null; viewTest(b, u); };
+    return;
+  }
+  const w = find(b, u, S.q[S.i]); if (!w) { S.i++; return viewTest(b, u); }
+  const ask = S.dir === 'en' ? w.en : w.uz, field = S.dir === 'en' ? 'uz' : 'en';
+  if (!S.opts) {
+    const others = shuffle(Object.keys(db.u).filter(k => k.startsWith(b + '-')).flatMap(k => db.u[k]).filter(x => x[field] !== w[field]));
+    const pick = []; for (const x of others) { if (!pick.includes(x[field])) pick.push(x[field]); if (pick.length === 3) break; }
+    S.opts = shuffle([w[field], ...pick]);
+  }
+  $('app').innerHTML = `
+    <div class="top"><div class="bar"><i style="width:${pct(S.i, S.q.length)}%"></i></div><small>${S.i + 1} / ${S.q.length}</small></div>
+    <div class="q">${esc(ask)}</div><p class="qsub">${S.dir === 'en' ? 'Tarjimasini tanla' : 'Inglizchasini tanla'}</p>
+    <div class="stack">${S.opts.map((o, i) => `<button class="btn opt ${S.picked !== null ? (o === w[field] ? 'ok' : (i === S.picked ? 'no' : '')) : ''}" data-i="${i}" ${S.picked !== null ? 'disabled style="opacity:1"' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${S.picked !== null ? `<button class="btn p" id="next" style="margin-top:14px">Keyingi</button>` : ''}`;
+  if (S.picked === null) on('[data-i]', 'onclick', function () {
+    S.picked = +this.dataset.i;
+    if (S.opts[S.picked] === w[field]) S.ok++; else { w.bx = 1; w.due = addDays(1); save(); }
+    viewTest(b, u);
+  });
+  else $('next').onclick = () => { S.i++; S.picked = null; S.opts = null; viewTest(b, u); };
+}
+
+// ---------- yozish ----------
+const norm = s => s.toLowerCase().replace(/[.!?,;'"’]/g, '').replace(/\s+/g, ' ').trim();
+function blank(sentence, en) {
+  const e = en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const stem of [e, en.length > 4 ? e.slice(0, -1) : null, en.length > 5 ? e.slice(0, -2) : null]) {
+    if (!stem) continue;
+    const r = new RegExp('\\b' + stem + '\\w*', 'i');
+    if (r.test(sentence)) return sentence.replace(r, '_____');
+  }
+  return '';
+}
+function viewWrite(b, u) {
+  const key = `e${b}-u${u}-yozish`;
+  if (!S || S.key !== key) S = { key, kind: 'yozish', q: shuffle(words(b, u).map(w => w.id)), i: 0, ok: 0, res: null, val: '' };
+  if (S.i >= S.q.length) {
+    $('app').innerHTML = `<div class="result"><div class="n">${S.ok}/${S.q.length}</div><p class="sub">to'g'ri yozding</p></div>
+      <div class="stack"><button class="btn p" id="again">Qaytadan</button><a class="btn" href="#e${b}-u${u}">Unitga qaytish</a></div>`;
+    $('again').onclick = () => { S = null; viewWrite(b, u); };
+    return;
+  }
+  const w = find(b, u, S.q[S.i]); if (!w) { S.i++; return viewWrite(b, u); }
+  const hint = blank(exampleOf(w), w.en);
+  $('app').innerHTML = `
+    <div class="top"><div class="bar"><i style="width:${pct(S.i, S.q.length)}%"></i></div><small>${S.i + 1} / ${S.q.length}</small></div>
+    <div class="q">${esc(w.uz)}</div><p class="qsub">${hint ? esc(hint) : 'Inglizchasini yoz'}</p>
+    ${S.res ? `<div class="verdict ${S.res}">${S.res === 'ok' ? 'To\'g\'ri!' : 'To\'g\'risi: ' + esc(w.en)}</div>` : ''}
+    <form id="wf"><label class="field"><span>Inglizchasi</span><input id="wIn" class="write" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.val)}" ${S.res ? 'readonly' : ''}></label>
+    <button class="btn p" type="submit">${S.res ? 'Keyingi' : 'Tekshirish'}</button></form>
+    ${S.res ? '' : `<button class="link" id="skip">Bilmayman, javobni ko'rsat</button>`}`;
+  const inp = $('wIn'); if (!S.res) setTimeout(() => inp.focus(), 30);
+  const check = val => {
+    S.val = val;
+    if (norm(val) === norm(w.en)) { S.res = 'ok'; S.ok++; } else { S.res = 'no'; w.bx = 1; w.due = addDays(1); save(); }
+    viewWrite(b, u);
+  };
+  $('wf').onsubmit = e => { e.preventDefault(); if (S.res) { S.i++; S.res = null; S.val = ''; return viewWrite(b, u); } if (inp.value.trim()) check(inp.value); };
+  if (!S.res) $('skip').onclick = () => check('');
+}
+
+// ---------- qidiruv ----------
+function viewSearch() {
+  header('Qidiruv', '');
+  $('app').innerHTML = `<label class="field" style="margin-top:12px"><span>Inglizcha yoki o'zbekcha</span><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="masalan: river"></label><div id="res"></div>`;
+  const run = () => {
+    const q = $('q').value.trim().toLowerCase();
+    if (!q) { $('res').innerHTML = '<p class="sub">Beshala kitobdagi hamma so\'zdan qidiradi.</p>'; return; }
+    const hits = [];
+    for (const [k, arr] of Object.entries(db.u)) { const [b, u] = k.split('-').map(Number);
+      for (const w of arr) if (w.en.toLowerCase().includes(q) || (w.uz || '').toLowerCase().includes(q)) hits.push({ b, u, w }); }
+    hits.sort((x, y) => (x.w.en.toLowerCase().startsWith(q) ? 0 : 1) - (y.w.en.toLowerCase().startsWith(q) ? 0 : 1) || x.b - y.b || x.u - y.u);
+    $('res').innerHTML = hits.length ? `<ul class="words">${hits.slice(0, 100).map(h => `
+      <li><span class="dot ${learned(h.w) ? 'l2' : h.w.bx ? 'l1' : ''}"></span><a class="t" href="#e${h.b}-u${h.u}"><div class="en">${esc(h.w.en)}</div><div class="uz">${esc(h.w.uz)}</div><div class="ex">Essential ${h.b} · Unit ${h.u}</div></a>
+      <button class="ib" data-say="${esc(h.w.en)}" aria-label="Eshitish">${spkIcon}</button></li>`).join('')}</ul>`
+      : '<div class="empty">Topilmadi.</div>';
+    on('#res [data-say]', 'onclick', function () { speak(this.dataset.say); });
+  };
+  $('q').oninput = run; run(); $('q').focus();
+}
+
+// ---------- sozlamalar ----------
+function exportText() { return JSON.stringify({ app: 'essential', v: 2, saqlandi: new Date().toLocaleString(), u: db.u, days: db.days, goal: db.goal, from: db.from }); }
+function importAny(text) {
+  let data; try { data = JSON.parse(text); } catch (e) { throw new Error('Bu fayl to\'g\'ri formatda emas'); }
+  let items = [];
+  if (data && data.u && typeof data.u === 'object') {
+    for (const [k, arr] of Object.entries(data.u)) { const [b, u] = k.split('-').map(Number); if (Array.isArray(arr)) for (const w of arr) {
+      const x = { ...w, book: b, unit: u }; if (w.k === 1 && !w.bx) { x.bx = 2; x.due = today(); } items.push(x); } }
+    if (data.days) for (const d in data.days) if (!db.days[d]) db.days[d] = data.days[d];
+  } else {
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.words) ? data.words : null);
+    if (!arr) throw new Error('Tanish format emas');
+    items = arr;
+  }
+  let added = 0, skipped = 0, bad = 0; const groups = {};
+  for (const w of items) {
+    const b = Number(w.book ?? w.b), u = Number(w.unit ?? w.u);
+    if (!(b >= 1 && b <= 5 && u >= 1 && u <= UNITS) || !w.en) { bad++; continue; }
+    (groups[b + '-' + u] = groups[b + '-' + u] || []).push(w);
+  }
+  for (const [k, list] of Object.entries(groups)) { const [b, u] = k.split('-').map(Number); const r = addTo(b, u, list); added += r.added; skipped += r.skipped; }
+  save();
+  return `${added} ta so'z qo'shildi` + (skipped ? `, ${skipped} tasi oldin bor edi` : '') + (bad ? `, ${bad} tasi noto'g'ri` : '');
+}
+function viewSettings() {
+  header('Sozlamalar', '');
+  const total = Object.values(db.u).reduce((s, a) => s + a.length, 0);
+  $('app').innerHTML = `
+    <h2>Sozlamalar</h2>
+    <h3>Kuniga nechta yangi so'z</h3>
+    <div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${db.goal === n ? 'on' : ''}" data-g="${n}">${n}</button>`).join('')}</div>
+    <h3>Yangi so'zlar qaysi kitobdan boshlansin</h3>
+    <div class="chips">${BOOKS.map(n => `<button class="chip ${db.from === n ? 'on' : ''}" data-f="${n}">${n}</button>`).join('')}</div>
+    <h3>Zaxira</h3>
+    <div class="box"><b>Zaxira nusxa olish</b><p>So'zlar va natijalar faqat shu telefonda saqlanadi (${total} ta so'z).${db.lb ? ' Oxirgi zaxira: ' + esc(new Date(db.lb).toLocaleDateString()) + '.' : ''} Haftada bir marta saqlab qo'y.</p>
+      <div class="two"><button class="btn s" id="dl">Faylga saqlash</button><button class="btn s" id="cp">Nusxa olish</button></div></div>
+    <div class="box"><b>Zaxiradan tiklash</b><p>Zaxira faylini yoki so'zlar faylini (.json) tanla. Bor so'zlar takrorlanmaydi.</p>
+      <label class="btn s">Fayl tanlash<input type="file" id="file" accept=".json,application/json,text/plain" hidden></label>
+      <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
+      <button class="btn s" id="jgo">Matndan qo'shish</button></div>
+    <h3>Boshqa</h3>
+    <div class="stack"><button class="btn s" id="help">Qanday ishlashini ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+  on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
+  on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
+  $('help').onclick = intro;
+  $('dl').onclick = () => {
+    try { const blob = new Blob([exportText()], { type: 'application/json' }); const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'essential-zaxira-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      db.lb = Date.now(); save(); toast('Fayl saqlandi'); } catch (e) { toast('Saqlab bo\'lmadi, "Nusxa olish"ni bos'); }
+  };
+  $('cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(exportText()); db.lb = Date.now(); save(); toast("Nusxa olindi. Telegram yoki Notes'ga saqlab qo'y"); }
+    catch (e) { $('jt').value = exportText(); toast('Matn pastdagi maydonga chiqdi, o\'zing nusxa ol'); }
+  };
+  $('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { toast(importAny(await f.text())); viewSettings(); } catch (err) { toast(err.message); } };
+  $('jgo').onclick = () => { try { toast(importAny($('jt').value)); viewSettings(); } catch (err) { toast(err.message); } };
+  let armed = false;
+  $('wipe').onclick = () => {
+    if (!armed) { armed = true; $('wipe').textContent = 'Rostdan ham? Yana bir bos'; return; }
+    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1 };
+    save(); toast("Hammasi o'chirildi. Kitob so'zlarini zaxira faylidan qaytarsa bo'ladi"); viewSettings();
+  };
+}
+
+// ---------- yo'nalish ----------
+function render() {
+  closeSheet();
+  const h = location.hash.slice(1); let m;
+  if (h === 'bugun') {
+    header('Bugun', '');
+    if (!S || S.key !== 'bugun') {
+      const p = plan(extraNew); const items = [...p.rev, ...p.fresh];
+      const isExtra = !!extraNew; extraNew = 0;
+      if (!items.length) { S = null; $('app').innerHTML = `<div class="result"><div class="n">0</div><p class="sub">Bugun o'qiladigan so'z qolmadi</p></div><a class="btn p" href="#">Bosh sahifaga</a>`; return; }
+      startCards('bugun', items, !isExtra);
+    }
+    return viewCards('');
+  }
+  if ((m = h.match(/^e([1-5])-u(\d{1,2})-(karta|test|yozish)$/)) && +m[2] >= 1 && +m[2] <= UNITS) {
+    const b = +m[1], u = +m[2];
+    header(`Unit ${u}`, `e${b}-u${u}`);
+    if (m[3] === 'karta') { if (!S || S.key !== h) startCards(h, shuffle(words(b, u).map(w => [b, u, w.id])), false); return viewCards(`e${b}-u${u}`); }
+    if (m[3] === 'test') return viewTest(b, u);
+    return viewWrite(b, u);
+  }
+  S = null;
+  if ((m = h.match(/^e([1-5])-u(\d{1,2})$/)) && +m[2] >= 1 && +m[2] <= UNITS) return viewUnit(+m[1], +m[2]);
+  if ((m = h.match(/^e([1-5])$/))) return viewBook(+m[1]);
+  if (h === 'qidiruv') return viewSearch();
+  if (h === 'sozlamalar' || h === 'zaxira') return viewSettings();
+  viewHome();
+}
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if (!S || S.kind !== 'karta' || e.target.tagName === 'INPUT') return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); ($('show') || $('ok'))?.click(); }
+  if (e.key === 'ArrowRight') $('ok')?.click();
+  if (e.key === 'ArrowLeft') $('no')?.click();
+});
+render();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
