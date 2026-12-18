@@ -263,8 +263,8 @@ h2{font-size:clamp(1.625rem,7.5vw,2.125rem)}
 <div class="sheet" id="sheet" hidden><div id="sheetBody"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sozlar.js?v=17"></script>
-<script src="misollar.js?v=17"></script>
+<script src="sozlar.js?v=18"></script>
+<script src="misollar.js?v=18"></script>
 <script>
 {
 const KEY = 'essential-v1';
@@ -350,20 +350,27 @@ if (!db.fill1 && window.FILL1) {
   for (const [b, u, en, uz] of window.FILL1) addTo(b, u, [{ en, uz }]);
   db.fill1 = 1;
 }
-// Essential 1 va 2: kitobdagi tartibda qayta qurish. O'rganilgan so'zlarning natijasi saqlanadi,
-// eski ro'yxatda yo'q (o'zing qo'shgan) so'zlar unit oxirida qoladi.
+// Essential 1–5: kitobdagi tartibda qayta qurish. O'rganilgan so'zlarning natijasi saqlanadi
+// (so'z boshqa kitobga ko'chgan bo'lsa ham), eski ro'yxatda yo'q (o'zing qo'shgan) so'zlar unit oxirida qoladi.
+const OLDSET = new Set(window.OLD12 || []);
+const PROG = {};
+for (const arr of Object.values(db.u)) for (const w of arr) {
+  const k = w.en.toLowerCase(); if (!w.bx) continue;
+  if (!PROG[k] || w.bx > PROG[k].bx) PROG[k] = { bx: w.bx, due: w.due };
+}
 function rebuildBook(b) {
   const flag = 'rb' + b; if (db[flag] || !SEEDS[b]) return;
-  const old = new Set(window.OLD12 || []), byEn = {}, mine = {};
+  const byEn = {}, mine = {};
   for (let u = 1; u <= UNITS; u++) for (const w of words(b, u)) {
     const k = w.en.toLowerCase();
-    if (old.has(k)) { if (!byEn[k] || (w.bx || 0) > (byEn[k].bx || 0)) byEn[k] = w; }
+    if (OLDSET.has(k) || SEEDS[b].some(x => x[1].toLowerCase() === k)) { if (!byEn[k] || (w.bx || 0) > (byEn[k].bx || 0)) byEn[k] = w; }
     else (mine[u] = mine[u] || []).push(w);
   }
   const g = {};
   for (const [u, en, uz] of SEEDS[b]) {
-    const p = byEn[en.toLowerCase()];
-    const w = p ? Object.assign({}, p, { en, uz }) : { id: uid(), en, uz, n: '' };
+    const k = en.toLowerCase(), p = byEn[k], pr = PROG[k];
+    const w = p ? Object.assign({}, p, { en, uz, bk: 1 }) : { id: uid(), en, uz, n: '', bk: 1 };
+    if (pr && pr.bx > (w.bx || 0)) { w.bx = pr.bx; w.due = pr.due; }
     (g[u] = g[u] || []).push(w);
   }
   for (let u = 1; u <= UNITS; u++) {
@@ -373,7 +380,12 @@ function rebuildBook(b) {
   }
   db[flag] = 1;
 }
-rebuildBook(1); rebuildBook(2);
+for (const b of BOOKS) rebuildBook(b);
+// kitob so'zlarini belgilash: o'chirish tugmasi faqat o'zing qo'shgan so'zlarda chiqadi
+if (!db.bkmark) {
+  for (const b of BOOKS) for (const [u, en] of SEEDS[b] || []) { const w = words(b, u).find(x => x.en.toLowerCase() === en.toLowerCase()); if (w) w.bk = 1; }
+  db.bkmark = 1;
+}
 save();
 
 // ---------- hisob-kitob ----------
@@ -626,11 +638,11 @@ function editSheet(b, u, id) {
       <label class="field"><span>O'zbekcha</span><input id="fUz" autocomplete="off" value="${esc(w?.uz)}"></label>
       <label class="field"><span>Misol gap (ixtiyoriy)</span><input id="fN" autocomplete="off" value="${esc(w?.n)}" placeholder="${esc(w ? MISOL[w.en.toLowerCase()] || '' : '')}"></label>
       <div class="stack"><button class="btn p" type="submit">Saqlash</button>
-      ${w ? '<button class="btn d s" type="button" id="del">O\'chirish</button>' : ''}
+      ${w && !w.bk ? '<button class="btn d s" type="button" id="del">O\'chirish</button>' : ''}
       <button class="btn s" type="button" id="cancel">Bekor qilish</button></div>
     </form>`);
   $('cancel').onclick = closeSheet;
-  if (w) { let armed = false; $('del').onclick = () => {
+  if (w && !w.bk) { let armed = false; $('del').onclick = () => {
     if (!armed) { armed = true; $('del').textContent = 'Yana bir bos: o\'chirilsinmi?'; return; }
     setWords(b, u, words(b, u).filter(x => x.id !== id)); save(); closeSheet(); render(); toast("O'chirildi"); }; }
   $('f').onsubmit = e => {
@@ -942,7 +954,7 @@ function viewSettings() {
       <label class="field" style="margin:12px 0 10px"><span>Yoki matnini shu yerga qo'y</span><textarea id="jt" spellcheck="false" autocapitalize="off" style="min-height:90px"></textarea></label>
       <button class="btn s" id="jgo">Matndan qo'shish</button></div>
     <h3>Boshqa</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 17</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
+    <p class="sub" style="font-size:13px;margin:0 0 10px">Ilova versiyasi: 18</p><div class="stack"><button class="btn s" id="help">Qo'llanmani qayta ko'rish</button><button class="btn d s" id="wipe">Hamma so'z va natijani o'chirish</button></div>`;
   on('[data-g]', 'onclick', function () { db.goal = +this.dataset.g; save(); viewSettings(); toast(`Kuniga ${db.goal} ta yangi so'z`); });
   on('[data-f]', 'onclick', function () { db.from = +this.dataset.f; save(); viewSettings(); toast(`Yangi so'zlar Essential ${db.from} dan`); });
   $('help').onclick = () => { onboard(true); OBS.i = 1; obStep(); };
@@ -965,7 +977,7 @@ function viewSettings() {
   let armed = false;
   $('wipe').onclick = () => {
     if (!armed) { armed = true; $('wipe').textContent = 'Rostdan ham? Yana bir bos'; return; }
-    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, dt: db.dt, wd: db.wd, wt: db.wt, weeks: {}, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1, rb1: 1, rb2: 1 };
+    db = { v: 2, u: {}, days: {}, goal: db.goal, from: db.from, intro: 1, dt: db.dt, wd: db.wd, wt: db.wt, weeks: {}, seed1: 1, seed2: 1, seed3: 1, seed4: 1, seed5: 1, fill1: 1, rb1: 1, rb2: 1, rb3: 1, rb4: 1, rb5: 1, bkmark: 1 };
     save(); toast("Hammasi o'chirildi. Kitob so'zlarini zaxira faylidan qaytarsa bo'ladi"); viewSettings();
   };
 }

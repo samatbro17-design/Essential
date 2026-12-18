@@ -1,6 +1,6 @@
 // Ilova internetsiz ham ochilishi uchun fayllarni telefonda saqlaydi.
-const CACHE = 'essential-v17';
-const FILES = ['./', './index.html', './sozlar.js?v=17', './misollar.js?v=17', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'essential-v18';
+const FILES = ['./', './index.html', './sozlar.js?v=18', './misollar.js?v=18', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
